@@ -45,7 +45,7 @@
     return config;
   }
   function loadGA() {
-    if (window._gaLoaded || isExpatLanding || (isManagerLanding && !isProductionDomain)) return;
+    if (window._gaLoaded || ((isManagerLanding || isExpatLanding) && !isProductionDomain)) return;
     window._gaLoaded = true;
     window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
     gtag('js', new Date());
@@ -56,14 +56,35 @@
     };
     if (isManagerLanding) Object.assign(config, managerGAConfig());
     if (isExpatLanding) {
-      var safe = managerGAConfig();
-      safe.page_location = location.origin + location.pathname;
-      safe.page_title = 'Informazioni | Update Your Life';
-      Object.assign(config, safe);
+      // Only consented traffic statistics, no advertising consent or contact events.
+      gtag('consent', 'default', {
+        analytics_storage: 'granted',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      gtag('set', 'ads_data_redaction', true);
+      config.page_location = location.origin + location.pathname;
+      config.page_title = 'Informazioni | Update Your Life';
+      config.page_referrer = '';
+      // Keep only the known neutral campaign labels; no arbitrary query values.
+      var expatQuery = new URLSearchParams(location.search);
+      if (expatQuery.get('utm_source') === 'google' &&
+          expatQuery.get('utm_medium') === 'cpc' &&
+          expatQuery.get('utm_campaign') === 'search_exp_01') {
+        config.campaign_source = 'google';
+        config.campaign_medium = 'cpc';
+        config.campaign_name = 'search_exp_01';
+        var expatContent = expatQuery.get('utm_content');
+        if (['de_rsa', 'fr_rsa', 'es_rsa'].indexOf(expatContent) !== -1) {
+          config.campaign_content = expatContent;
+        }
+      }
     }
     gtag('config', GA_ID, config);
     var s = document.createElement('script');
     s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    if (isExpatLanding) s.referrerPolicy = 'no-referrer';
     document.head.appendChild(s);
   }
 
