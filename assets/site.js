@@ -5,6 +5,7 @@
   var GA_ID = 'G-ZEHNGYS0Z9';
   function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function set(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+  var isLocalLanding = document.body.hasAttribute('data-local-contact');
   var isManagerLanding = document.body.classList.contains('manager-landing');
   var isExpatLanding = /^\/psicologo-online-italiani-estero(?:\/|$)/.test(location.pathname);
   var isProductionDomain = /^(?:www\.)?updateyourlife\.it$/.test(location.hostname);
@@ -45,7 +46,7 @@
     return config;
   }
   function loadGA() {
-    if (window._gaLoaded || ((isManagerLanding || isExpatLanding) && !isProductionDomain)) return;
+    if (isLocalLanding || window._gaLoaded || ((isManagerLanding || isExpatLanding) && !isProductionDomain)) return;
     window._gaLoaded = true;
     window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
     gtag('js', new Date());
@@ -245,7 +246,7 @@
     if ((source === 'chatgpt' || source === 'chatgpt_ads') && document.body.getAttribute('data-campaign-contact') === 'chatgpt') {
       platform = 'ChatGPT';
     }
-    if (platform && campaign.get('utm_medium') === 'cpc') {
+    if (!isLocalLanding && platform && campaign.get('utm_medium') === 'cpc') {
       document.querySelectorAll('a[data-contatto^="whatsapp-"][href^="https://wa.me/"]').forEach(function (link) {
         var url = new URL(link.href);
         var message = url.searchParams.get('text');
@@ -270,7 +271,7 @@
   // Contatti: traccia solo il clic, non una richiesta realmente ricevuta.
   // L'evento viene inviato solo dopo il consenso ai cookie analitici.
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('[data-contatto]'); if (!a || !analyticsAllowed || !window.gtag || isManagerLanding || isExpatLanding) return;
+    var a = e.target.closest && e.target.closest('[data-contatto]'); if (!a || !analyticsAllowed || !window.gtag || isManagerLanding || isExpatLanding || isLocalLanding) return;
     var m = a.getAttribute('data-contatto');
     gtag('event', 'contact_click', { metodo: m.split('-')[0], posizione: m });
   });
