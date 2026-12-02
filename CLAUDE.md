@@ -18,7 +18,7 @@ Diventare un riferimento online come psicologo: chi cerca "psicologo online" e v
 - Non "strillare" ciò che non fa: comunicare cosa fa. "Non sono psicoterapeuta" compare solo nelle FAQ. Altrove, formula neutra: "se emerge un altro bisogno, lo valutiamo insieme e ti indico il professionista più adatto".
 - Colloqui prevalentemente online. Da gennaio 2027 anche in studio a Milano: Via Marcona 24, 20129 Milano, e Via Monti Sabini 26, 20141 Milano, su appuntamento. Non pubblicare giorni o orari di ricevimento. Colloqui in italiano, anche per italiani all'estero.
 - Counselor gestaltico ed analitico transazionale, docente SIBIG, coach ICF, mindfulness. Manager in multinazionale da 18 anni (Milano): percorsi personali + lavoro/leadership (futuro: neo manager / junior executive).
-- Da gennaio 2027 i colloqui individuali di sostegno psicologico partono da 75 € a incontro. Under 30 e percorsi con coaching o supporto a manager ed executive possono avere tariffe diverse, comunicate nella call. Le condizioni di detraibilità delle prestazioni sanitarie sono nella guida /psicologo-online/#detrazione.
+- I colloqui individuali di sostegno psicologico partono da 75 € a incontro. Under 30 e percorsi con coaching o supporto a manager ed executive possono avere tariffe diverse, comunicate nella call. Le condizioni di detraibilità delle prestazioni sanitarie sono nella guida /psicologo-online/#detrazione.
 - Prima call conoscitiva gratuita di 20 minuti.
 - Deontologia: nessuna promessa di risultato o guarigione, nessun numero di sedute garantito, nessun claim clinico. Testimonianze reali e già presenti in home; non inventarne.
 - Se la connessione cade: "troviamo subito un modo per proseguire senza intoppi, la sessione non si perde".
