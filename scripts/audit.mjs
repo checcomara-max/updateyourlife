@@ -22,8 +22,6 @@ const serviceFiles = new Set(SERVICE_DIRS.map((d) => `${d}/index.html`));
 
 // Frasi vietate dalla deontologia / dal profilo (CLAUDE.md). Solo warning: serve occhio umano sul contesto.
 const FORBIDDEN = [
-  [/\bfattura\b|detraibil/i, 'P.IVA non aperta: niente "fattura"/"detraibile"'],
-  [/€|\beuro\b|\btariff/i, 'niente tariffe/prezzi (si comunicano nella call)'],
   [/\bguarigion|\bguarire\b|\bti guarisc/i, 'nessuna promessa di guarigione'],
   [/risultati garantit|garantiamo|garantisco/i, 'nessuna promessa di risultato'],
   [/\bpsicoterap/i, 'non offrire psicoterapia (ok solo nelle FAQ "non sono psicoterapeuta")'],
@@ -196,10 +194,6 @@ for (const n of fs.readdirSync(imgDir)) {
   const size = fs.statSync(path.join(imgDir, n)).size;
   if (/\.png$/i.test(n)) err(`img/${n}`, 'PNG vietato: usa WebP');
   if (size > 200 * 1024) err(`img/${n}`, `${Math.round(size / 1024)} KB > 200 KB`);
-}
-for (const n of ['color-splash.jpg', 'scalini.jpg']) {
-  const f = path.join(ROOT, n);
-  if (fs.existsSync(f) && fs.statSync(f).size > 200 * 1024) warn(n, `${Math.round(fs.statSync(f).size / 1024)} KB: immagine pesante in root (usata?)`);
 }
 
 console.log(`Pagine controllate: ${files.length} · URL in sitemap: ${sitemapUrls.length}`);

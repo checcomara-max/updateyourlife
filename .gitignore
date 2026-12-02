@@ -3,3 +3,6 @@ uno-di-uno/_sorgenti/contenuti/
 # NOI: testi in chiaro solo in locale (nel repo c'è contenuti.enc, cifrato) e mai chiavi private
 noi/_sorgenti/contenuti/
 *chiave-privata*
+
+# Output statico di Vercel
+/dist/

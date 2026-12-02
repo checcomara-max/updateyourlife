@@ -1,4 +1,17 @@
 User-agent: *
 Allow: /
 
+# Public pages are available to AI search crawlers. Keep apps out of their crawl.
+User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+User-agent: Claude-SearchBot
+Disallow: /noi/
+Disallow: /uno-di-uno/
+
+# Keep search access separate from model training.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+Disallow: /
+
 Sitemap: https://www.updateyourlife.it/sitemap.xml

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Rigenera sitemap.xml da tutte le pagine indicizzabili. lastmod = data dell'ultimo commit che ha toccato il file.
+// Rigenera sitemap.xml da tutte le pagine indicizzabili. lastmod = data di aggiornamento dichiarata nella pagina, altrimenti ultimo commit del file.
 // Uso: node scripts/build-sitemap.mjs [--check]   (--check: non scrive, esce con 1 se la sitemap non è allineata)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,6 +7,8 @@ import { execFileSync } from 'node:child_process';
 import { ROOT, listHtml, read, rel, canonicalFor, meta } from './lib.mjs';
 
 function lastmod(file) {
+  const declared = read(file).match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"/)?.[1];
+  if (declared) return declared;
   try {
     const d = execFileSync('git', ['log', '-1', '--format=%cs', '--', rel(file)], { cwd: ROOT, encoding: 'utf8' }).trim();
     if (d) return d;

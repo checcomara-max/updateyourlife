@@ -1,4 +1,6 @@
 {
+  "buildCommand": "node scripts/build-public.mjs",
+  "outputDirectory": "dist",
   "trailingSlash": true,
   "headers": [
     {
@@ -86,18 +88,6 @@
           "value": "strict-origin-when-cross-origin"
         }
       ]
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/uno-di-uno/_sorgenti/:path*",
-      "destination": "/uno-di-uno/",
-      "permanent": false
-    },
-    {
-      "source": "/noi/_sorgenti/:path*",
-      "destination": "/noi/",
-      "permanent": false
     }
   ]
 }

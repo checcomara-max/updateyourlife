@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 export const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 export const ORIGIN = 'https://www.updateyourlife.it';
 
-const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'scripts', 'img']);
+const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'dist', 'scripts', 'img']);
 
 export function listHtml(dir = ROOT) {
   const out = [];

@@ -47,9 +47,7 @@ CITIES = [
   lang_q='Perché un colloquio in italiano se vivo a Londra?', lang='l\'inglese',
   svc='Il servizio sanitario britannico offre anche supporto psicologico, in inglese.',
   where_q='Vivo fuori Londra: va bene lo stesso?',
-  where_a='Sì. Manchester, Edimburgo, Bristol o un paese di campagna: ti servono solo una connessione stabile e un posto riservato.',
   emerg='Se sei in pericolo chiama il 999 o il 112. Per parlare subito con qualcuno puoi chiamare i Samaritans al 116 123, gratis e a qualsiasi ora.',
-  near=['dublino', 'amsterdam', 'parigi'],
   related=[('/relazioni-coppia-online/', 'relazioni e coppia'), ('/stress-lavoro-burnout-online/', 'stress da lavoro e burnout')],
  ),
  dict(
@@ -72,9 +70,7 @@ CITIES = [
   lang_q='Parlo bene tedesco: ha senso un colloquio in italiano?', lang='il tedesco',
   svc='In Germania il supporto psicologico passa di solito dal sistema sanitario e dalla cassa malattia, in tedesco e spesso con tempi di attesa.',
   where_q='In quali città lavori?',
-  where_a='Ovunque in Germania: Berlino, Monaco, Francoforte, Stoccarda, Colonia, Amburgo o una città più piccola. Ti serve solo una connessione stabile.',
   emerg='Se sei in pericolo chiama il 112. Per parlare subito con qualcuno c\'è la Telefonseelsorge, gratuita e attiva a qualsiasi ora: 0800 111 0 111 oppure 0800 111 0 222.',
-  near=['svizzera', 'amsterdam', 'bruxelles'],
   related=[('/momenti-di-cambiamento-online/', 'momenti di cambiamento'), ('/ansia-online/', 'ansia')],
  ),
  dict(
@@ -97,9 +93,7 @@ CITIES = [
   lang_q='Vivo nella Svizzera tedesca o francese: perché in italiano?', lang='la lingua del posto',
   svc='In Svizzera il supporto psicologico è disponibile nella lingua del cantone: tedesco o francese, oppure italiano in Ticino.',
   where_q='In quali città lavori?',
-  where_a='Ovunque in Svizzera: Zurigo, Ginevra, Basilea, Losanna, Berna, Lugano o un paese di montagna. Ti serve solo una connessione stabile.',
   emerg='Se sei in pericolo chiama il 112 o il 144. Per parlare subito con qualcuno puoi chiamare il 143 (Telefono Amico / La Main Tendue / Die Dargebotene Hand), attivo a qualsiasi ora.',
-  near=['germania', 'parigi', 'bruxelles'],
   related=[('/stress-lavoro-burnout-online/', 'stress da lavoro e burnout'), ('/momenti-di-cambiamento-online/', 'momenti di cambiamento')],
  ),
  dict(
@@ -122,9 +116,7 @@ CITIES = [
   lang_q='Parlo francese: perché un colloquio in italiano?', lang='il francese',
   svc='In Francia esistono servizi di supporto psicologico, in francese.',
   where_q='Vivo fuori Parigi: va bene lo stesso?',
-  where_a='Sì. Lione, Marsiglia, Nizza, Tolosa o un paese di provincia: ti servono solo una connessione stabile e un posto riservato.',
   emerg='Se sei in pericolo chiama il 112 o il 15. Il 3114 è il numero nazionale gratuito di prevenzione del suicidio, attivo a qualsiasi ora.',
-  near=['bruxelles', 'svizzera', 'londra'],
   related=[('/autostima-online/', 'autostima'), ('/relazioni-coppia-online/', 'relazioni e coppia')],
  ),
  dict(
@@ -147,9 +139,7 @@ CITIES = [
   lang_q='Lavoro in inglese e francese: perché in italiano?', lang='l\'inglese o il francese',
   svc='In Belgio esistono servizi di supporto psicologico, in francese o in olandese.',
   where_q='Vivo fuori Bruxelles: va bene lo stesso?',
-  where_a='Sì. Anversa, Gand, Liegi, Lussemburgo o un paese più piccolo: ti servono solo una connessione stabile e un posto riservato.',
   emerg='Se sei in pericolo chiama il 112. Per parlare subito con qualcuno puoi chiamare lo 0800 32 123 (Centre de Prévention du Suicide) o il 1813 (Zelfmoordlijn), gratuiti e attivi a qualsiasi ora.',
-  near=['amsterdam', 'parigi', 'germania'],
   related=[('/psicologo-per-manager/', 'psicologo online per manager'), ('/stress-lavoro-burnout-online/', 'stress da lavoro e burnout')],
  ),
  dict(
@@ -172,9 +162,7 @@ CITIES = [
   lang_q='Lavoro in inglese: perché un colloquio in italiano?', lang='l\'inglese',
   svc='Nei Paesi Bassi il supporto psicologico passa di solito dal medico di base, in olandese o in inglese.',
   where_q='Vivo fuori Amsterdam: va bene lo stesso?',
-  where_a='Sì. Rotterdam, L\'Aia, Utrecht, Eindhoven o una città più piccola: ti servono solo una connessione stabile e un posto riservato.',
   emerg='Se sei in pericolo chiama il 112. Per parlare subito con qualcuno puoi chiamare il 113 o lo 0800 0113 (113 Zelfmoordpreventie), attivi a qualsiasi ora.',
-  near=['bruxelles', 'germania', 'londra'],
   related=[('/ansia-online/', 'ansia'), ('/relazioni-coppia-online/', 'relazioni e coppia')],
  ),
  dict(
@@ -197,9 +185,7 @@ CITIES = [
   lang_q='Perché un colloquio in italiano se vivo a Dublino?', lang='l\'inglese',
   svc='In Irlanda esistono servizi di supporto psicologico, in inglese.',
   where_q='Vivo fuori Dublino: va bene lo stesso?',
-  where_a='Sì. Cork, Galway, Limerick o un paese sulla costa: ti servono solo una connessione stabile e un posto riservato.',
   emerg='Se sei in pericolo chiama il 112 o il 999. Per parlare subito con qualcuno puoi chiamare i Samaritans al 116 123, gratis e a qualsiasi ora.',
-  near=['londra', 'amsterdam', 'canada'],
   related=[('/stress-lavoro-burnout-online/', 'stress da lavoro e burnout'), ('/momenti-di-cambiamento-online/', 'momenti di cambiamento')],
  ),
  dict(
@@ -222,9 +208,7 @@ CITIES = [
   lang_q='Parlo spagnolo: perché un colloquio in italiano?', lang='lo spagnolo',
   svc='In Spagna esistono servizi di supporto psicologico, in spagnolo o nella lingua della regione.',
   where_q='In quali città lavori?',
-  where_a='Ovunque in Spagna: Barcellona, Madrid, Valencia, Malaga, Siviglia, le Baleari o le Canarie. Ti serve solo una connessione stabile.',
   emerg='Se sei in pericolo chiama il 112. Il 024 è il numero nazionale gratuito di aiuto per chi ha pensieri suicidi, attivo a qualsiasi ora.',
-  near=['parigi', 'londra', 'dubai'],
   related=[('/momenti-di-cambiamento-online/', 'momenti di cambiamento'), ('/autostima-online/', 'autostima')],
  ),
  dict(
@@ -247,9 +231,7 @@ CITIES = [
   lang_q='Lavoro in inglese: perché un colloquio in italiano?', lang='l\'inglese',
   svc='Negli Emirati esistono servizi di supporto psicologico, soprattutto in inglese o in arabo.',
   where_q='Vivo ad Abu Dhabi: va bene lo stesso?',
-  where_a='Sì. Abu Dhabi, Sharjah o un altro emirato: ti servono solo una connessione stabile e un posto riservato.',
   emerg='Se sei in pericolo chiama il 999 (polizia) o il 998 (ambulanza).',
-  near=['londra', 'australia', 'svizzera'],
   related=[('/psicologo-per-manager/', 'psicologo online per manager'), ('/stress-lavoro-burnout-online/', 'stress da lavoro e burnout')],
  ),
  dict(
@@ -272,9 +254,7 @@ CITIES = [
   lang_q='Perché un colloquio in italiano se vivo in America?', lang='l\'inglese',
   svc='Negli Stati Uniti il supporto psicologico è in inglese e passa spesso dall\'assicurazione sanitaria.',
   where_q='In quali città lavori?',
-  where_a='Ovunque negli Stati Uniti: New York, Boston, Chicago, Miami, Los Angeles, San Francisco o una città più piccola. Ti serve solo una connessione stabile.',
   emerg='Se sei in pericolo chiama il 911. Per parlare subito con qualcuno puoi chiamare o scrivere un SMS al 988, attivo a qualsiasi ora.',
-  near=['canada', 'londra', 'australia'],
   related=[('/psicologo-per-manager/', 'psicologo online per manager'), ('/momenti-di-cambiamento-online/', 'momenti di cambiamento')],
  ),
  dict(
@@ -297,9 +277,7 @@ CITIES = [
   lang_q='Parlo inglese o francese: perché in italiano?', lang='l\'inglese o il francese',
   svc='In Canada esistono servizi di supporto psicologico, in inglese o in francese.',
   where_q='In quali città lavori?',
-  where_a='Ovunque in Canada: Toronto, Montréal, Vancouver, Calgary, Ottawa o una città più piccola. Ti serve solo una connessione stabile.',
   emerg='Se sei in pericolo chiama il 911. Per parlare subito con qualcuno puoi chiamare o scrivere un SMS al 988, attivo a qualsiasi ora.',
-  near=['stati-uniti', 'dublino', 'australia'],
   related=[('/momenti-di-cambiamento-online/', 'momenti di cambiamento'), ('/ansia-online/', 'ansia')],
  ),
  dict(
@@ -322,9 +300,7 @@ CITIES = [
   lang_q='Perché un colloquio in italiano se vivo in Australia?', lang='l\'inglese',
   svc='In Australia il supporto psicologico è in inglese e passa spesso dal medico di base.',
   where_q='In quali città lavori?',
-  where_a='Ovunque in Australia: Sydney, Melbourne, Brisbane, Perth, Adelaide o un posto più remoto. Ti serve solo una connessione stabile.',
   emerg='Se sei in pericolo chiama lo 000. Per parlare subito con qualcuno puoi chiamare Lifeline al 13 11 14, attivo a qualsiasi ora.',
-  near=['dubai', 'stati-uniti', 'canada'],
   related=[('/momenti-di-cambiamento-online/', 'momenti di cambiamento'), ('/relazioni-coppia-online/', 'relazioni e coppia')],
  ),
 ]
@@ -332,7 +308,6 @@ CITIES = [
 
 def esc(s): return html.escape(s, quote=True)
 def A(href, text): return f'<a href="{href}">{text}</a>'
-def join_it(items): return items[0] if len(items) == 1 else ', '.join(items[:-1]) + ' e ' + items[-1]
 
 BY_SLUG = {c['slug']: c for c in CITIES}
 
@@ -361,21 +336,41 @@ def faq_of(c):
     ]
 
 
-def chrome(tpl):
+def chrome(tpl, has_form):
     """Pezzi presi dall'hub: asset nel <head>, testata, whobox, footer + cookie + script."""
     assets = tpl[tpl.index('<link rel="preload"'):tpl.index('</head>')]
     assets = assets[:assets.index('<link rel="stylesheet"')] + re.search(r'<link rel="stylesheet"[^>]*>', assets).group(0)
-    assets += '\n<link rel="stylesheet" href="/assets/expat-form.css?v=20261125">'
+    if has_form:
+        assets += '\n<link rel="stylesheet" href="/assets/expat-form.css?v=20261125">'
     header = tpl[tpl.index('<a class="skip"'):tpl.index('</header>') + len('</header>')]
     who = re.search(r'<aside class="whobox".*?</aside>', tpl, re.S).group(0)
     wa_icon = re.search(r'<svg width="20" height="20".*?</svg>', tpl, re.S).group(0)
     footer = tpl[tpl.index('<footer class="foot">'):]
+    if not has_form:
+        footer = re.sub(r'^<script src="/assets/expat-form\.js[^"]*" defer></script>\n', '', footer, flags=re.M)
     return assets.strip(), header, who, wa_icon, footer
 
 
 def build(c, tpl, today):
-    assets, header, who, wa_icon, footer = chrome(tpl)
     s, url = c['slug'], f'{ORIGIN}/{HUB}/{c["slug"]}/'
+    local = LOCAL_GUIDES.get(s)
+    assets, header, who, wa_icon, footer = chrome(tpl, has_form=bool(local))
+    robots = 'index, follow, max-image-preview:large' if local else 'noindex, follow'
+    form_cta = '\n        <a class="btn btn-wa" href="#inizia">Richiedi una call conoscitiva</a>' if local else ''
+    local_section = ''
+    if local:
+        question, answer, source, label = local
+        local_section = f'''<section class="section" id="servizi-locali">
+  <div class="wrap">
+    <div class="prose">
+      <h2>{esc(question)}</h2>
+      <p>{esc(answer)}</p>
+      <p><a class="tlink" href="{esc(source)}">{esc(label)}</a></p>
+    </div>
+  </div>
+</section>
+
+'''
     faq = faq_of(c)
     service_name = f"Sostegno psicologico online in italiano per italiani che vivono {c['prep']}"
     ld = {"@context": "https://schema.org", "@graph": [
@@ -390,11 +385,10 @@ def build(c, tpl, today):
         {"@type": "Service", "@id": url + "#service", "name": service_name, "serviceType": "Sostegno psicologico online",
          "provider": {"@id": ORIGIN + "/#person"}, "areaServed": {"@type": c['place_type'], "name": c['area']},
          "availableLanguage": ["it"]},
-        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+        {"@type": "FAQPage", "@id": url + "#faq", "isPartOf": {"@id": url + "#webpage"}, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
     ]}
     bullets = '\n'.join(f'      <li><b>{esc(b)}</b>: {esc(t)}</li>' for b, t in c['bullets'])
     faq_html = '\n'.join(f'      <details{" open" if i == 0 else ""}><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for i, (q, a) in enumerate(faq))
-    near = join_it([A(f'/{HUB}/{n}/', BY_SLUG[n]['prep']) for n in c['near']])
     rel = ' e '.join(A(h, t) for h, t in c['related'])
     frasi = '\n'.join(f'      <li><a href="{h}"><q>{FRASI[h][0]}</q><span class="tema"><b>{FRASI[h][1]}</b><span>{FRASI[h][2]}</span></span></a></li>' for h, _ in c['related'] if h in FRASI)
     return f'''<!DOCTYPE html>
@@ -405,9 +399,9 @@ def build(c, tpl, today):
 <title>{esc(c['title'])}</title>
 <meta name="description" content="{esc(c['desc'])}">
 <meta name="author" content="Francesco Maragliulo">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="{robots}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(c['h1'])}">
 <meta property="og:description" content="{esc(c['desc'])}">
@@ -440,8 +434,7 @@ def build(c, tpl, today):
         <img src="/img/francesco-maragliulo-avatar.webp" width="240" height="240" alt="" fetchpriority="high">
         <p><b>Francesco Maragliulo</b>, psicologo iscritto all'Albo della Lombardia n. 27664. Colloqui online solo in italiano.</p>
       </div>
-      <div class="actions">
-        <a class="btn btn-wa" href="#inizia">Richiedi una call conoscitiva</a>
+      <div class="actions">{form_cta}
         <a class="btn" data-contatto="whatsapp-hero-{s}" href="{WA}" target="_blank" rel="noopener">{wa_icon}Scrivimi su WhatsApp</a>
         <p class="note">{NOTE}</p>
       </div>
@@ -479,7 +472,7 @@ def build(c, tpl, today):
   </div>
 </section>
 
-<section class="section tint" id="cosa-facciamo">
+{local_section}<section class="section tint" id="cosa-facciamo">
   <div class="wrap">
     <div class="prose">
       <h2>Cosa facciamo insieme</h2>
@@ -500,7 +493,7 @@ def build(c, tpl, today):
       </article>
     </div>
     <div class="prose" style="margin-top:36px">
-      <p>Lavoro con strumenti della Gestalt, dell'Analisi Transazionale, della mindfulness e del coaching, scelti in base a te. Se emerge un altro bisogno, lo valutiamo insieme e ti indico il professionista più adatto.</p>
+      <p>Se vuoi sapere come lavoro nei colloqui, trovi i dettagli nella pagina {A("/chi-sono/", "sul mio approccio")}.</p>
     </div>
   </div>
 </section>
@@ -523,7 +516,7 @@ def build(c, tpl, today):
   <div class="wrap">
     <div class="prose">
       <h2>Vivere lontano dall'Italia</h2>
-      <p>Tutto quello che riguarda la vita all'estero, in generale, è nella pagina sullo {A(f'/{HUB}/', "psicologo online per italiani all'estero")}. Colloqui in italiano anche per chi vive {near}.</p>
+      <p>Nella guida allo {A(f'/{HUB}/', "psicologo online per italiani all'estero")} trovi informazioni su disponibilità, fusi orari e primo contatto.</p>
       <p>Temi che chi vive all'estero porta spesso: {rel}.</p>
     </div>
     <ul class="frasi">
@@ -570,37 +563,57 @@ def build(c, tpl, today):
 {footer}'''
 
 
-EUROPE = {'londra', 'germania', 'svizzera', 'parigi', 'bruxelles', 'amsterdam', 'dublino', 'spagna'}
+# Pagine con contenuto locale originale e usate come destinazioni Google Ads.
+LOCAL_GUIDES = {
+    'germania': (
+        'Come orientarti tra i servizi in Germania?',
+        'Se hai un’assicurazione sanitaria pubblica in Germania, puoi cercare un primo colloquio di valutazione (Psychotherapeutische Sprechstunde) partendo dal portale 116117. Prima di fissarlo, chiedi in quali lingue si svolge e come funziona la copertura. Se preferisci un colloquio privato online in italiano, possiamo verificare la disponibilità nella tua situazione.',
+        'https://www.116117.de/de/psychotherapie.php', '116117: guida alla psicoterapia in Germania',
+    ),
+    'parigi': (
+        'Quali opzioni hai se cerchi uno psicologo a Parigi?',
+        'Se sei coperto dall’Assurance Maladie, puoi consultare l’elenco degli psicologi aderenti a Mon soutien psy e contattarli direttamente. Prima di fissare un appuntamento, chiedi al singolo studio se riceve in italiano. Se vivi fuori Parigi o preferisci la videochiamata, nella call possiamo verificare se un colloquio online è disponibile per te.',
+        'https://www.ameli.fr/psychologue/exercice-professionnel/parcours-prise-en-charge-patient-mon-soutien-psy', 'Assurance Maladie: come funziona Mon soutien psy',
+    ),
+    'spagna': (
+        'Come cercare supporto psicologico in Spagna?',
+        'Se vuoi orientarti nel sistema sanitario pubblico spagnolo, puoi chiedere al tuo centro de salud come accedere ai servizi di salute mentale nella tua comunità autonoma. Se stai valutando un colloquio online in italiano, dimmi dove vivi. La Spagna peninsulare e le Baleari hanno lo stesso orario dell’Italia, mentre alle Canarie è un’ora prima.',
+        'https://www.sanidad.gob.es/areas/calidadAsistencial/estrategias/saludMental/home.htm', 'Ministerio de Sanidad: salute mentale',
+    ),
+}
 
 
 def hub_block():
-    def li(c): return f'        <li><a href="/{HUB}/{c["slug"]}/">{esc(c["h1"])}</a></li>'
-    eu = '\n'.join(li(c) for c in CITIES if c['slug'] in EUROPE)
-    world = '\n'.join(li(c) for c in CITIES if c['slug'] not in EUROPE)
+    links = '\n'.join(
+        f'        <li><a href="/{HUB}/{slug}/">{esc(BY_SLUG[slug]["h1"])}</a></li>'
+        for slug in LOCAL_GUIDES
+    )
     return f'''<!-- citta:start (generato da scripts/build-citta.py) -->
 <section class="section" id="dove-vivi" style="background:var(--bg-alt)">
   <div class="wrap">
     <div class="prose">
-      <h2>Colloqui in italiano per chi vive all’estero</h2>
-      <p>Per alcune città e Paesi ho raccolto informazioni pratiche: fuso orario, servizi locali e numeri utili. Prima di concordare un colloquio verifico la possibilità di erogare la prestazione nel Paese in cui ti trovi.</p>
-      <h3 style="margin-top:28px">In Europa</h3>
+      <h2>Puoi fare un colloquio in italiano dal Paese in cui vivi?</h2>
+      <p>Scrivimi indicando il Paese in cui ti trovi. Prima di fissare un colloquio verifico le norme applicabili e la copertura professionale. Nella call gratuita possiamo anche concordare un orario compatibile con il tuo fuso e capire se un colloquio in italiano risponde a quello che cerchi.</p>
+      <p>Per questi Paesi trovi una guida ai servizi locali e agli orari:</p>
       <ul>
-{eu}
+{links}
       </ul>
-      <h3 style="margin-top:28px">Nel resto del mondo</h3>
-      <ul>
-{world}
-      </ul>
-      <p style="margin-top:20px">Vivi altrove? Contattami per verificare la disponibilità del servizio nel Paese in cui ti trovi.</p>
+      <p>Se vivi altrove, <a href="#inizia">chiedimi di verificare la disponibilità</a>. Dall’Europa al Nord America e all’Australia, la differenza di orario varia con il luogo e con l’ora legale: nella call controlliamo l’orario locale per il giorno concordato.</p>
     </div>
   </div>
 </section>
 <!-- citta:end -->'''
 
 
+def without_modified_date(html):
+    html = re.sub(r'"dateModified": "[^"]+"', '', html)
+    return re.sub(r'Ultimo aggiornamento: [^.]+\.', '', html)
+
+
 def main():
     import datetime
-    today = datetime.date.today().isoformat()
+    from zoneinfo import ZoneInfo
+    today = datetime.datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
     hub_path = os.path.join(ROOT, HUB, 'index.html')
     tpl = open(hub_path, encoding='utf8').read()
     for c in CITIES:
@@ -610,7 +623,7 @@ def main():
         new = build(c, tpl, today)
         old = open(path, encoding='utf8').read() if os.path.exists(path) else ''
         # dateModified cambia solo se cambia il contenuto
-        if old and re.sub(r'"dateModified": "[^"]+"', '', old) == re.sub(r'"dateModified": "[^"]+"', '', new):
+        if old and without_modified_date(old) == without_modified_date(new):
             continue
         open(path, 'w', encoding='utf8').write(new)
         print('scritta', c['slug'])

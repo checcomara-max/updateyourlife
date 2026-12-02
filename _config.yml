@@ -1,0 +1,12 @@
+# GitHub Pages serves the public site. The API functions are deployed by Vercel.
+exclude:
+  - api
+  - CLAUDE.md
+  - docs
+  - scripts
+  - vercel.json
+  - dist
+  - node_modules
+  - approfondimenti/_master-template-update-your-life.md
+  - noi/_sorgenti
+  - uno-di-uno/_sorgenti
