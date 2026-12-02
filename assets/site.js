@@ -232,8 +232,6 @@
   if (ok) ok.onclick = function () { savePreferences('all', 'granted'); };
   function refuseOptional() { savePreferences('necessary', 'denied'); }
   if (no) no.onclick = refuseOptional;
-  var closeBanner = document.getElementById('cookie-close');
-  if (closeBanner) closeBanner.onclick = refuseOptional;
   if (form) {
     window.addEventListener('hashchange', syncPreferences);
     form.addEventListener('change', function () { status.textContent = ''; });
