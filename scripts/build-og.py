@@ -14,7 +14,7 @@ SANS = os.path.join(ROOT, 'assets', 'fonts', 'lexend.woff2')
 INK, PAPER, GRAPHITE, AMBER = '#1B2436', '#F3F5F8', '#4A5366', '#E3AE48'
 
 PAGES = [
-    ('home', 'Psicologo online, in videochiamata, ovunque tu sia'),
+    ('home', 'Psicologo: incontri online ed in presenza a Milano'),
     ('chi-sono', 'Francesco Maragliulo, psicologo'),
     ('psicologo-online', 'Colloquio con lo psicologo online: come funziona'),
     ('ansia-online', "Psicologo online per l'ansia"),
@@ -86,7 +86,8 @@ def render(slug, title):
     for i, l in enumerate(lines):
         d.text((x, y + i * lh), l, font=ft, fill=INK)
     fs = font(SANS, 26, 500)
-    d.text((x, H - 112), 'Francesco Maragliulo, psicologo online', font=fs, fill=INK)
+    signature = 'Francesco Maragliulo, psicologo' if slug == 'home' else 'Francesco Maragliulo, psicologo online'
+    d.text((x, H - 112), signature, font=fs, fill=INK)
     d.text((x, H - 76), 'updateyourlife.it', font=font(SANS, 22, 400), fill=GRAPHITE)
     os.makedirs(OUT, exist_ok=True)
     im.save(os.path.join(OUT, slug + '.jpg'), quality=82, optimize=True, progressive=True)
