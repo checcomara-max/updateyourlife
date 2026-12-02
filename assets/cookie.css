@@ -52,7 +52,9 @@ body:has(.whatsapp-float) .cookie {
   body:has(.sticky-cta.on) .cookie { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); max-height: calc(100dvh - 100px - env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 560px) {
-  .cookie { padding: 10px 12px; }
+  .cookie { padding: 8px 12px; }
+  .cookie:not([hidden]) { row-gap: 6px; }
+  .cookie p { font-size: .78125rem; line-height: 1.4; }
   .cookie p, .cookie-actions { flex-basis: 100%; }
   .cookie-actions button { min-width: 0; }
 }
