@@ -39,8 +39,8 @@
 }
 </script>
 
-<link rel="stylesheet" href="/assets/cookie.css?v=20261118-cookie-uniformi">
-<script src="/assets/site.js?v=20261118-cookie-uniformi" defer></script>
+<link rel="stylesheet" href="/assets/cookie.css?v=20261202">
+<script src="/assets/site.js?v=20261202" defer></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,10 +101,11 @@
 })();
 </script>
 <div class="cookie" id="cookie" role="dialog" aria-label="Scelte sui cookie" hidden>
-  <p>Usiamo cookie facoltativi per le statistiche (Google Analytics) e, sulla homepage, per misurare le campagne Meta. <a href="/cookie-policy.html#preferenze-cookie">Informativa e preferenze</a></p>
+  <button id="cookie-close" class="cookie-close" type="button" aria-label="Chiudi e usa solo i necessari">×</button>
+  <p>Con il tuo consenso usiamo Google Analytics per le statistiche e, sulle pagine abilitate, il Pixel di Meta per misurare le campagne. Se rifiuti, restano attivi solo gli strumenti necessari. <a href="/cookie-policy.html#preferenze-cookie">Informativa e scelta per finalità</a></p>
   <div class="cookie-actions">
-    <button id="cookie-no" type="button">Solo necessari</button>
-    <button id="cookie-ok" type="button">Accetta</button>
+    <button id="cookie-no" type="button">Rifiuta facoltativi</button>
+    <button id="cookie-ok" type="button">Accetta tutti</button>
   </div>
 </div>
 </body>

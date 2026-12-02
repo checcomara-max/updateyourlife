@@ -10,6 +10,19 @@
   var isExpatLanding = /^\/psicologo-online-italiani-estero(?:\/|$)/.test(location.pathname);
   var isProductionDomain = /^(?:www\.)?updateyourlife\.it$/.test(location.hostname);
 
+  // Consent Mode v2 Basic: la coda è locale finché le statistiche sono disattivate.
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  function googleConsent(analytics) {
+    return {
+      analytics_storage: analytics ? 'granted' : 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    };
+  }
+  gtag('consent', 'default', googleConsent(false));
+
   // Sulla landing manager usiamo solo statistiche del traffico, non dettagli dei moduli.
   // Le anteprime Vercel non devono inquinare la proprietà GA4 di produzione.
   function managerGAConfig() {
@@ -48,7 +61,6 @@
   function loadGA() {
     if (isLocalLanding || window._gaLoaded || ((isManagerLanding || isExpatLanding) && !isProductionDomain)) return;
     window._gaLoaded = true;
-    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
     gtag('js', new Date());
     var config = {
       anonymize_ip: true,
@@ -58,12 +70,6 @@
     if (isManagerLanding) Object.assign(config, managerGAConfig());
     if (isExpatLanding) {
       // Only consented traffic statistics, no advertising consent or contact events.
-      gtag('consent', 'default', {
-        analytics_storage: 'granted',
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied'
-      });
       gtag('set', 'ads_data_redaction', true);
       config.page_location = location.origin + location.pathname;
       config.page_title = 'Informazioni | Update Your Life';
@@ -182,9 +188,11 @@
   var status = document.getElementById('cookie-status');
 
   function applyPreferences(analytics, marketing) {
+    var hadAnalytics = analyticsAllowed;
     analyticsAllowed = analytics === 'all';
     marketingAllowed = marketing === 'granted';
     window['ga-disable-' + GA_ID] = !analyticsAllowed;
+    if (analytics || hadAnalytics) gtag('consent', 'update', googleConsent(analyticsAllowed && !isLocalLanding));
     if (analyticsAllowed) loadGA();
     if (marketingAllowed) loadPixel();
     applyPixelConsent();
@@ -222,7 +230,10 @@
 
   syncPreferences();
   if (ok) ok.onclick = function () { savePreferences('all', 'granted'); };
-  if (no) no.onclick = function () { savePreferences('necessary', 'denied'); };
+  function refuseOptional() { savePreferences('necessary', 'denied'); }
+  if (no) no.onclick = refuseOptional;
+  var closeBanner = document.getElementById('cookie-close');
+  if (closeBanner) closeBanner.onclick = refuseOptional;
   if (form) {
     window.addEventListener('hashchange', syncPreferences);
     form.addEventListener('change', function () { status.textContent = ''; });
@@ -292,9 +303,9 @@
     });
   }
 
-  // Barra WhatsApp su mobile: compare dopo l'apertura della pagina, sparisce sulla fascia contatti
+  // Barre mobili che portano al modulo: compare dopo l'apertura della pagina, sparisce sulla fascia contatti
   var sticky = document.getElementById('sticky'), hero = document.querySelector('[data-hero]'), contact = document.querySelector('[data-contact]');
-  if (sticky && hero && 'IntersectionObserver' in window) {
+  if (sticky && !sticky.classList.contains('whatsapp-float') && hero && 'IntersectionObserver' in window) {
     var heroOut = false, contactIn = false;
     var upd = function () { sticky.classList.toggle('on', heroOut && !contactIn); };
     new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting; upd(); }).observe(hero);

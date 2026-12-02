@@ -1,4 +1,4 @@
-@import url("/assets/cookie.css?v=20261118-cookie-uniformi");
+@import url("/assets/cookie.css?v=20261202");
 /* Update Your Life — stile condiviso (ottobre 2026)
    Palette presa dal ritratto: abito blu (inchiostro), camicia azzurra, luce della lampada (ambra).
    Newsreader per titoli, frasi e citazioni; Lexend per il testo.
@@ -461,3 +461,31 @@ b,strong{font-weight:600}
 .location-card a{display:inline-block;margin-top:5px}
 .location-card .location-map{display:block;margin-top:12px}
 @media(max-width:900px){.location-grid{grid-template-columns:1fr;gap:16px}}
+
+/* Il link rimane raggiungibile anche prima dello scroll e sopra la safe area. */
+.sticky-cta.whatsapp-float {
+  display: block;
+  position: fixed;
+  z-index: 90;
+  inset: auto max(16px, env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  transform: none;
+}
+.whatsapp-float .btn {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid white;
+  border-radius: 50%;
+  color: white;
+  background: #087c48;
+  box-shadow: 0 3px 12px rgba(0,0,0,.24);
+}
+.whatsapp-float .btn:hover { background: #07653c; }
+.whatsapp-float .btn:focus-visible { outline: 3px solid #172337; outline-offset: 3px; }
+.whatsapp-float svg { width: 28px; height: 28px; }
+body:has(.whatsapp-float) .foot { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
