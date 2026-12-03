@@ -48,7 +48,7 @@ export default async function handler(req, res) {
     if (!nome || !cognome || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
         !/^\+[1-9]\d{8,14}$/.test(cellulare) ||
         d.formType !== 'local-call-v1' ||
-        !((d.sede === 'marcona' && d.pagina === '/psicologo-porta-vittoria-milano/') || (d.sede === 'monti_sabini' && d.pagina === '/psicologo-ripamonti-vigentino-milano/')) ||
+        !(d.sede === 'marcona' && d.pagina === '/psicologo-porta-vittoria-milano/') ||
         d.privacyVersion !== '2026-12-01' ||
         d.contactRequested !== true || d.sensitiveConsent !== true) {
       return send(res, 400, { success: false });

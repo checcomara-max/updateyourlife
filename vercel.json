@@ -89,5 +89,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/psicologo-ripamonti-vigentino-milano/:path*",
+      "destination": "/psicologo-online-milano/",
+      "permanent": true
+    }
   ]
 }

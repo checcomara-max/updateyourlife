@@ -10,8 +10,8 @@
   var ENDPOINT = /\.vercel\.app$/.test(location.hostname) ? '/api/local-leads/' : 'https://project-30hc5.vercel.app/api/local-leads/';
   var panel = document.getElementById('local-form-panel');
   var sede = document.body.getAttribute('data-local-contact');
-  var pagina = sede === 'marcona' ? '/psicologo-porta-vittoria-milano/' : '/psicologo-ripamonti-vigentino-milano/';
-  if (!panel || !['marcona','monti_sabini'].includes(sede)) return;
+  var pagina = '/psicologo-porta-vittoria-milano/';
+  if (!panel || sede !== 'marcona') return;
   // Non mostrare un modulo non operativo. I recapiti diretti rimangono visibili.
   fetch(ENDPOINT, {cache:'no-store'}).then(function(r){if(!r.ok) throw Error('status'); return r.json();}).then(function(d){if(d.upstreamReady === true && d.version === '2026-12-01') panel.hidden=false;}).catch(function(){});
   var err = document.getElementById('manager-form-error');
