@@ -1,0 +1,29 @@
+/* Modulo di contatto sulle fasce scure. I campi restano nel modulo, non negli eventi di misura. */
+.uyl-form-card{position:relative;grid-column:1 / -1;background:var(--white);color:var(--ink);border-radius:16px;padding:clamp(18px,3vw,28px);margin-top:28px;box-shadow:0 12px 32px rgba(20,27,42,.18);min-width:0;overflow-wrap:anywhere}
+.uyl-form h3{font-size:clamp(28px,3vw,36px);margin:0 0 8px}
+.uyl-form-note,.uyl-form-hint{color:var(--graphite);font-size:15px;line-height:1.5;margin-top:8px}
+.uyl-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.uyl-form label{display:grid;gap:6px;font-size:15px;font-weight:600;min-width:0}
+.uyl-form input,.uyl-form textarea{width:100%;min-width:0;box-sizing:border-box;border:1.5px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);font:400 16px/1.4 var(--sans);padding:12px 14px}
+.uyl-form textarea{min-height:96px;resize:vertical}
+.uyl-form input:focus-visible,.uyl-form textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.uyl-form [aria-invalid="true"]{border-color:#A3352B}
+.uyl-form fieldset{border:0;margin:18px 0 0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.uyl-form legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px;width:100%}
+.uyl-form fieldset label{display:flex;align-items:flex-start;gap:8px;font-weight:500;max-width:100%}
+.uyl-form fieldset input{width:18px;height:18px;accent-color:var(--ink)}
+.uyl-form-error{scroll-margin:140px}
+.uyl-message span{font-weight:400;color:var(--graphite)}
+.uyl-check{display:flex;align-items:flex-start;gap:10px;margin-top:16px;font-weight:500;line-height:1.45;width:100%}
+.uyl-check span{min-width:0}
+.uyl-check input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--ink)}
+.uyl-check a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:3px}
+.uyl-honey{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.uyl-form-error{color:#A3352B;font-size:15px;font-weight:600;margin-top:12px}
+.uyl-form-error[hidden]{display:none}
+.uyl-form .btn{margin-top:16px}
+.uyl-form .btn:disabled{opacity:.65;cursor:progress}
+@media(max-width:800px){
+  .uyl-fields{grid-template-columns:1fr}
+  .uyl-form .btn{width:100%}
+}

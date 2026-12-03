@@ -39,7 +39,7 @@
 
 <main id="main">
   <h1>Cookie Policy</h1>
-  <p class="subtitle">Ultimo aggiornamento il 2 dicembre 2026</p>
+  <p class="subtitle">Ultimo aggiornamento il 3 dicembre 2026</p>
 
   <h2>Cosa sono i cookie</h2>
   <p>I cookie sono piccoli file di testo che i siti web visitati inviano al terminale dell'utente (computer, tablet, smartphone), dove vengono memorizzati per essere poi ritrasmessi agli stessi siti alla visita successiva. Consentono al sito di riconoscere il dispositivo e ricordare determinate informazioni.</p>
@@ -56,8 +56,9 @@
   </table>
 
   <h2 style="font-size:17px; margin-top: 24px;">Cookie analitici (previo consenso)</h2>
-  <p>Il banner usa Google Consent Mode v2 in modalità base. Il tag di Google Analytics viene caricato sulle pagine abilitate dopo il consenso alle statistiche. Le tre impostazioni di Google relative alla pubblicità restano disattivate. Il consenso alle campagne Meta è una scelta separata.</p>
-  <p>Con il consenso alle statistiche usiamo Google Analytics 4 per misurare le visite, la provenienza delle campagne e i clic sui pulsanti WhatsApp, telefono ed email. I cookie usano identificatori pseudonimi del browser. Un clic indica l’apertura di un canale di contatto. Il sito non riceve da WhatsApp la conferma dell’invio del messaggio.</p>
+  <!-- REVISIONE TITOLARE: allineare questo testo al parere del consulente privacy. Descrive la modalità base del Consent Mode, non un parere legale. -->
+  <p>Il banner usa Google Consent Mode v2 in modalità base. Prima di una scelta, analytics_storage, ad_storage, ad_user_data e ad_personalization restano disattivate e i tag di Google non vengono caricati: chi non sceglie, o rifiuta, non viene conteggiato da Google. Se accetti le statistiche, si attiva analytics_storage e viene caricato Google Analytics 4. Se accetti la misurazione pubblicitaria, si attivano ad_storage, ad_user_data e ad_personalization e, sulle pagine abilitate, viene caricato il tag di Google Ads. Puoi scegliere solo le statistiche, solo la misurazione pubblicitaria, entrambe o nessuna. Il Pixel di Meta fa parte della scelta pubblicitaria ed è limitato alle pagine dove è previsto.</p>
+  <p>Con il consenso alle statistiche usiamo Google Analytics 4 per misurare le visite e, dove previsto, la provenienza delle campagne e i clic sui pulsanti WhatsApp, telefono ed email. Sulle pagine per italiani all'estero e sulla pagina per manager registriamo le visite, senza l'evento di clic sui contatti. Dopo l'invio confermato del modulo di contatto può essere registrato l'evento generate_lead, senza nome, recapiti, preferenza o testo del messaggio. I cookie usano identificatori pseudonimi del browser. Un clic indica l’apertura di un canale di contatto. Il sito non riceve da WhatsApp la conferma dell’invio del messaggio.</p>
   <table>
     <thead><tr><th>Nome</th><th>Fornitore</th><th>Finalità</th><th>Durata</th></tr></thead>
     <tbody>
@@ -68,11 +69,14 @@
 
   <h2 style="font-size:17px; margin-top: 24px;">Misurazione pubblicitaria (previo consenso)</h2>
   <p>Sulla homepage e nella pagina <a href="/decisioni-manager/">Tre decisioni manageriali</a>, con il tuo consenso, il Pixel di Meta misura le visualizzazioni per valutare le campagne su Facebook e Instagram. Nella pagina del percorso vengono misurate la visualizzazione (PageView) e, soltanto dopo la conferma di ricezione del modulo da parte del server, l'evento standard Lead senza parametri personalizzati. Meta può ricevere informazioni tecniche sul browser e sulla connessione, l'indirizzo della pagina e identificatori pubblicitari. Non vengono inviati a Meta le risposte date nel percorso, i campi del modulo, il contenuto dei messaggi o parametri relativi alla situazione personale. Per informazioni sul trattamento da parte di Meta Platforms Ireland Limited, consulta l'<a href="https://www.facebook.com/privacy/policy/">Informativa sulla privacy di Meta</a> e la sua <a href="https://www.facebook.com/privacy/policies/cookies/">Informativa sui cookie</a>.</p>
+  <p>Con lo stesso consenso alla misurazione pubblicitaria, sulle pagine abilitate carichiamo il tag di Google Ads. Serve a capire quali annunci portano a un invio del modulo di contatto. L'evento «Invio modulo contatto» parte una sola volta dalla pagina di conferma, dopo che l'invio risulta ricevuto, e non include i campi compilati. Sulle pagine di sede e sulla pagina di conferma, Google Analytics riceve l'indirizzo senza i parametri dell'annuncio. Il tag pubblicitario può usare l'identificativo di clic (gclid) per collegare la conversione all'annuncio, se il consenso era già attivo quando quell'identificativo era nell'indirizzo. Sulle pagine per italiani all'estero e sulla pagina per manager il tag di Google Ads non viene caricato. Informazioni sul trattamento: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">informativa privacy di Google</a> e <a href="https://business.safety.google/privacy/" target="_blank" rel="noopener">informazioni per le aziende</a>.</p>
   <table>
     <thead><tr><th>Nome</th><th>Fornitore</th><th>Finalità</th><th>Durata indicativa</th></tr></thead>
     <tbody>
       <tr><td>_fbp</td><td>Meta</td><td>Riconosce il browser per misurare le campagne</td><td>90 giorni</td></tr>
       <tr><td>_fbc</td><td>Meta</td><td>Associa la visita a un clic proveniente da Meta, quando disponibile</td><td>90 giorni</td></tr>
+      <tr><td>_gcl_aw</td><td>Google Ads</td><td>Collega una conversione al clic sull'annuncio</td><td>90 giorni</td></tr>
+      <tr><td>_gcl_au</td><td>Google Ads</td><td>Distingue i clic pubblicitari misurati dal tag</td><td>90 giorni</td></tr>
     </tbody>
   </table>
 
@@ -85,7 +89,7 @@
     <fieldset>
       <legend>Scegli a quali finalità acconsentire</legend>
       <label><input id="cookie-analytics" type="checkbox"> Statistiche (Google Analytics)</label>
-      <label><input id="cookie-marketing" type="checkbox"> Misurazione delle campagne Meta sulle pagine abilitate</label>
+      <label><input id="cookie-marketing" type="checkbox"> Misurazione delle campagne Google Ads e Meta sulle pagine abilitate</label>
     </fieldset>
     <button type="submit">Salva preferenze</button>
     <span role="status" id="cookie-status"></span>
@@ -147,13 +151,13 @@
 </footer>
 
 <div class="cookie" id="cookie" role="dialog" aria-label="Scelte sui cookie" hidden>
-  <p>Usiamo cookie facoltativi per le statistiche (Google Analytics) e, sulle pagine abilitate, per misurare le campagne Meta. Con «Rifiuta tutti» usi solo i cookie necessari. <a href="/cookie-policy.html#preferenze-cookie">Personalizza le scelte e leggi l’informativa</a></p>
+  <p>Con il tuo consenso usiamo Google Analytics per le statistiche e, sulle pagine abilitate, Google Ads e il Pixel di Meta per misurare le campagne. Con «Rifiuta tutti» usi solo i cookie necessari. <a href="/cookie-policy.html#preferenze-cookie">Personalizza le scelte e leggi l’informativa</a></p>
   <div class="cookie-actions">
     <button id="cookie-no" type="button">Rifiuta tutti</button>
     <button id="cookie-ok" type="button">Accetta tutti</button>
   </div>
 </div>
 
-<script src="/assets/site.js?v=20261202b" defer></script>
+<script src="/assets/site.js?v=20261203a" defer></script>
 </body>
 </html>
