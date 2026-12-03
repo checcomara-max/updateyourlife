@@ -1,6 +1,6 @@
 # Modulo di contatto e conversione Google Ads
 
-Il modulo è in homepage, su `/psicologo-online-milano/` e su `/psicologo-porta-vittoria-milano/`. WhatsApp, telefono ed email restano. Non c’è un campo di testo libero.
+Il modulo è in homepage e su `/psicologo-online-milano/`. Su Via Marcona resta il modulo `local-call-v1`. WhatsApp, telefono ed email restano. Non c’è un campo di testo libero.
 
 L’invio va alla web app Google Apps Script già usata da manager, estero e sedi. L’URL `/exec` sta solo in `assets/contact-config.js`. Il browser fa un POST con `Content-Type: text/plain` e un JSON. La conferma in pagina arriva solo se la risposta è `{ "success": true }`. Altrimenti resta il pulsante WhatsApp.
 
@@ -15,6 +15,17 @@ Il tipo è `contact-v1`. Finché lo script pubblicato non contiene questo ramo, 
 5. Inviare un test con nome TEST, un proprio recapito e la preferenza. Controllare l’email con oggetto `Nuova richiesta di contatto — Sito`, la pagina `/grazie/` e che manager, estero e sedi rispondano ancora. Cancellare il test. Non usare dati di persone in carico.
 6. Rileggere il punto 16 della Privacy Policy con il consulente. L’email arriva su Gmail: Google può trattare i dati anche fuori dall’UE.
 7. In GA4: Amministrazione → Eventi → `generate_lead` → Segna come evento chiave.
+
+## Se l’email arriva ma la pagina dice HTTP 502
+
+Il POST alla web app risponde subito con un redirect verso `script.googleusercontent.com/macros/echo`. È quel GET che porta il JSON. Se `doPost` è impegnato (MailApp, lock) l’echo può rispondere 502 anche se l’email è già partita. Il proxy Vercel, prima, trasformava quel 502 e anche un `{ "success": false }` in HTTP 502 verso il browser.
+
+Lo script ora aspetta il lock al massimo 1,5 secondi e restituisce il JSON solo dopo `releaseLock`. Va pubblicato così:
+
+1. Incollare di nuovo `scripts/apps-script-contatti.gs` in Code.gs.
+2. Deploy > Manage deployments > modificare il deployment esistente > New version > Deploy. Stesso URL `/exec`. Non creare un deployment nuovo.
+
+Finché questa versione non è online, il sito non dice più che la richiesta è fallita se la risposta è 5xx o cade la rete: mostra «Richiesta inviata, ti ricontatto su WhatsApp; se non hai notizie entro 24 ore scrivimi». La pagina `/grazie/` e la conversione partono solo con `{ "success": true }`.
 
 ## Misurazione
 

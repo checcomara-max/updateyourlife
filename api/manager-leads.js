@@ -1,7 +1,7 @@
 // Proxy server-side Vercel per l'invio dei soli recapiti al Google Apps Script del titolare.
 // Necessario per ricevere una risposta verificabile senza problemi CORS del ContentService.
 // Non salva dati, non registra il contenuto della richiesta e non inoltra nulla a Meta.
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwrSn79Vrv8rxL6Mw1aymgo4FUdsRxyuYzhfdZCTSzqIRY1RSW7yM-wjaGW0KveCFRI/exec';
+import { postScript } from './script-fetch.js';
 
 function originConsentita(origin) {
   return origin === 'https://www.updateyourlife.it' ||
@@ -52,18 +52,9 @@ export default async function handler(req, res) {
       startedAt: Number(d.startedAt) || 0,
       honey: testo(d.honey, 70)
     };
-    const response = await fetch(SCRIPT_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-      body: JSON.stringify(payload),
-      redirect: 'follow',
-      signal: AbortSignal.timeout(18000)
-    });
-    if (!response.ok) return send(res, 502, { success: false });
-    const text = await response.text();
-    const result = JSON.parse(text);
-    if (result && result.success === true) return send(res, 200, { success: true });
-    return send(res, 502, { success: false });
+    const upstream = await postScript(payload);
+    if (upstream.uncertain) return send(res, 502, { success: false });
+    return send(res, 200, { success: upstream.success === true });
   } catch (_) {
     // Non includere mai contenuto o dati personali in log o risposta.
     return send(res, 502, { success: false });
