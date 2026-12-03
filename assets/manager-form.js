@@ -61,11 +61,16 @@
       redirect: 'follow'
     })
     .then(function(r) {
-      if (!r.ok) throw Error('HTTP ' + r.status);
+      if (r.status >= 500 || r.status === 0 || r.type === 'opaque') {
+        var lost = Error('upstream');
+        lost.uncertain = true;
+        throw lost;
+      }
+      if (!r.ok) throw Error('rejected');
       return r.json();
     })
     .then(function(reply) {
-      if (!reply || reply.success !== true) throw Error('server');
+      if (!reply || reply.success !== true) throw Error('rejected');
       f.hidden = true;
       document.getElementById('manager-success-name').textContent = nome;
       done.hidden = false; done.focus();
@@ -74,8 +79,10 @@
       }
     })
     .catch(function(error) {
-      var reason = error && /^HTTP [0-9]{3}$/.test(error.message || '') ? ' (' + error.message + ')' : '';
-      fail("Non posso confermare che la richiesta sia stata ricevuta" + reason + ". Puoi scrivermi direttamente su WhatsApp usando il pulsante qui sotto.");
+      var lost = error && (error.uncertain || error.name === 'TypeError' || error.name === 'SyntaxError');
+      fail(lost
+        ? 'Richiesta inviata, ti ricontatto su WhatsApp; se non hai notizie entro 24 ore scrivimi'
+        : "Non posso confermare che la richiesta sia stata ricevuta. Puoi scrivermi direttamente su WhatsApp usando il pulsante qui sotto.");
     })
     .finally(function() { btn.disabled = false; label.textContent = document.body.classList.contains('manager-quiz-landing') ? 'Invia la richiesta' : 'Chiedi di essere ricontattato'; });
   });

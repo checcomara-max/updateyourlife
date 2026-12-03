@@ -15,7 +15,6 @@
   // Non mostrare un modulo non operativo. I recapiti diretti rimangono visibili.
   fetch(ENDPOINT, {cache:'no-store'}).then(function(r){if(!r.ok) throw Error('status'); return r.json();}).then(function(d){if(d.upstreamReady === true && d.version === '2026-12-01') panel.hidden=false;}).catch(function(){});
   var err = document.getElementById('manager-form-error');
-  var done = document.getElementById('manager-form-success');
   var btn = document.getElementById('manager-form-submit');
   var label = btn.querySelector('span');
   var startedAt = Date.now();
@@ -68,20 +67,29 @@
       redirect: 'follow'
     })
     .then(function(r) {
-      if (!r.ok) throw Error('HTTP ' + r.status);
+      if (r.status >= 500 || r.status === 0 || r.type === 'opaque') {
+        var lost = Error('upstream');
+        lost.uncertain = true;
+        throw lost;
+      }
+      if (!r.ok) throw Error('rejected');
       return r.json();
     })
     .then(function(reply) {
-      if (!reply || reply.success !== true) throw Error('server');
-      f.hidden = true;
-      document.getElementById('manager-success-name').textContent = nome;
-      done.hidden = false; done.focus();
-      // Nessun evento di contatto verso Analytics, Meta o Google Ads.
+      if (!reply || reply.success !== true) throw Error('rejected');
+      // Stesso segno della pagina /grazie/: lì partono generate_lead e la conversione, solo col consenso. Nessun campo del modulo.
+      try {
+        sessionStorage.setItem('uyl_contact_conversion', 'pending');
+        sessionStorage.setItem('uyl_contact_tx', Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
+      } catch (e) {}
+      location.assign('/grazie/');
     })
     .catch(function(error) {
-      var reason = error && /^HTTP [0-9]{3}$/.test(error.message || '') ? ' (' + error.message + ')' : '';
-      fail("Non posso confermare che la richiesta sia stata ricevuta" + reason + ". Puoi scrivermi direttamente su WhatsApp usando il pulsante qui sotto.");
-    })
-    .finally(function() { btn.disabled = false; label.textContent = 'Chiedi di essere ricontattato'; });
+      var lost = error && (error.uncertain || error.name === 'TypeError' || error.name === 'SyntaxError');
+      fail(lost
+        ? 'Richiesta inviata, ti ricontatto su WhatsApp; se non hai notizie entro 24 ore scrivimi'
+        : "Non posso confermare che la richiesta sia stata ricevuta. Puoi scrivermi direttamente su WhatsApp usando il pulsante qui sotto.");
+      btn.disabled = false; label.textContent = 'Chiedi di essere ricontattato';
+    });
   });
 })();

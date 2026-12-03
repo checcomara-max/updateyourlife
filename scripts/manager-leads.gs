@@ -38,9 +38,13 @@ function doPost(e) {
     const key = (local ? 'local-' : expat ? 'expat-' : 'manager-') + digest.map(b => ('0' + (b & 255).toString(16)).slice(-2)).join('').slice(0, 40);
     const cache = CacheService.getScriptCache();
     const lock = LockService.getScriptLock();
-    lock.waitLock(5000);
+    let sent = false;
+    // La risposta esce solo dopo releaseLock. Un return dentro il lock fa rispondere 502 all'echo, con l'email già inviata.
+    lock.waitLock(1500);
     try {
-      if (cache.get(key)) return jsonResponse({ success: true });
+      if (cache.get(key)) {
+        sent = true;
+      } else {
       const received = Utilities.formatDate(new Date(), 'Europe/Rome', 'yyyy-MM-dd HH:mm:ss');
       const body = [
         local ? 'Nuova richiesta: informazioni colloqui in studio a Milano.' : expat ? 'Nuova richiesta: call conoscitiva italiani all’estero (20 minuti).' : 'Nuova richiesta: call conoscitiva manager (20 minuti).', '',
@@ -61,11 +65,15 @@ function doPost(e) {
         to: DESTINATARIO, subject: local ? 'Nuova richiesta di contatto — ' + (d.sede === 'marcona' ? 'Marcona' : 'Monti Sabini') : expat ? 'Nuova richiesta di contatto — Italiani all’estero' : 'Nuova richiesta di contatto dal sito',
         body: body, replyTo: email, name: 'Update Your Life – Modulo web'
       });
+      sent = true;
       cache.put(key, '1', 90);
+      }
+    } catch (lockErr) {
+      // Se l'email è già partita, sent resta true.
     } finally {
-      lock.releaseLock();
+      try { lock.releaseLock(); } catch (ignore) {}
     }
-    return jsonResponse({ success: true });
+    return jsonResponse({ success: sent });
   } catch (ex) {
     // Non scrivere payload o dati personali nei log.
     return jsonResponse({ success: false });

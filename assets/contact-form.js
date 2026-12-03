@@ -120,13 +120,21 @@
         body: JSON.stringify(payload),
         redirect: 'follow'
       }).then(function (r) {
-        if (!r.ok) throw Error('HTTP ' + r.status);
+        if (r.status >= 500 || r.status === 0 || r.type === 'opaque') {
+          var lost = Error('upstream');
+          lost.uncertain = true;
+          throw lost;
+        }
+        if (!r.ok) throw Error('rejected');
         return r.json();
       }).then(function (reply) {
-        if (!reply || reply.success !== true) throw Error('server');
+        if (!reply || reply.success !== true) throw Error('rejected');
         markSent();
-      }).catch(function () {
-        fail('Non riesco a confermare l’invio. Puoi scrivermi su WhatsApp o riprovare tra poco.', btn);
+      }).catch(function (error) {
+        var lost = error && (error.uncertain || error.name === 'TypeError' || error.name === 'SyntaxError');
+        fail(lost
+          ? 'Richiesta inviata, ti ricontatto su WhatsApp; se non hai notizie entro 24 ore scrivimi'
+          : 'Non riesco a confermare l’invio. Puoi scrivermi su WhatsApp o riprovare tra poco.', btn);
         if (btn) btn.disabled = false;
         if (label) label.textContent = 'Invia la richiesta';
       });
