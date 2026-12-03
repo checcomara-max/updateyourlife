@@ -25,6 +25,7 @@
 <link rel="preload" href="/assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=20261202b">
 <link rel="stylesheet" href="/assets/local-form.css?v=20261201-2">
+<link rel="stylesheet" href="/assets/contact-form.css?v=20261203a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -146,7 +147,7 @@
           "name": "Come posso richiedere un appuntamento in studio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Scrivimi su WhatsApp, chiamami o mandami un'email. Ci organizziamo per una call conoscitiva di 20 minuti, gratuita e senza impegno, e valutiamo la disponibilità in studio."
+            "text": "Puoi usare il modulo in fondo alla pagina, scrivermi su WhatsApp, chiamarmi o mandarmi un'email. Ci organizziamo per una call conoscitiva di 20 minuti, gratuita e senza impegno, e valutiamo la disponibilità in studio."
           }
         },
         {
@@ -223,7 +224,7 @@
 <section class="section" id="chi-sono"><div class="wrap"><div class="split"><div class="prose"><h2>Chi ti accoglie</h2><p>Sono Francesco Maragliulo, psicologo iscritto all'Ordine degli Psicologi della Lombardia (n. 27664), counselor gestaltico e analitico transazionale e coach ICF. La mia esperienza comprende 18 anni in contesti aziendali.</p><p>Il sostegno psicologico parte dall'ascolto e dalla comprensione delle tue esigenze. Nei primi incontri definiamo insieme gli obiettivi e valutiamo come proseguire. <a href="/chi-sono/">Scopri la mia formazione e il mio approccio</a>.</p></div><aside class="whobox"><img src="/img/francesco-maragliulo-psicologo-online.webp" width="900" height="1200" alt="Francesco Maragliulo, psicologo" loading="lazy" decoding="async"><div><p class="who">Francesco Maragliulo</p><p>Psicologo · Albo Lombardia n. 27664</p></div></aside></div></div></section>
 <section class="section" id="modalita"><div class="wrap"><div class="prose"><h2>In presenza oppure online</h2><p>In questo studio ricevo in presenza su appuntamento. Sono disponibili anche <a href="/psicologo-online/">colloqui psicologici online</a>. La sede di Porta Vittoria offre una possibilità in più a chi preferisce incontrarmi di persona. Possiamo valutare insieme la modalità più adatta.</p></div></div></section>
 <section class="section" id="domande"><div class="wrap"><h2>Domande frequenti</h2><div class="faq"><details open><summary>Dove trovo uno psicologo in zona Porta Vittoria o Dateo a Milano?</summary><p>Sono Francesco Maragliulo, psicologo iscritto all'Albo della Lombardia n. 27664. Ricevo in Via Marcona 24, 20129 Milano, su appuntamento.</p></details>
-<details><summary>Come posso richiedere un appuntamento in studio?</summary><p>Scrivimi su WhatsApp, chiamami o mandami un'email. Ci organizziamo per una call conoscitiva di 20 minuti, gratuita e senza impegno, e valutiamo la disponibilità in studio.</p></details>
+<details><summary>Come posso richiedere un appuntamento in studio?</summary><p>Puoi usare il modulo in fondo alla pagina, scrivermi su WhatsApp, chiamarmi o mandarmi un'email. Ci organizziamo per una call conoscitiva di 20 minuti, gratuita e senza impegno, e valutiamo la disponibilità in studio.</p></details>
 <details><summary>Di quali temi ti occupi?</summary><p>Mi occupo di sostegno psicologico individuale per adulti: emozioni, ansia, autostima, relazioni, cambiamenti personali e difficoltà lavorative.</p></details>
 <details><summary>Posso scegliere un colloquio online invece che in studio?</summary><p>Sì. Possiamo valutare insieme se incontrarci online o in presenza in Via Marcona 24 a Milano.</p></details>
 <details><summary>Sei psicoterapeuta?</summary><p>No, sono psicologo iscritto all'Albo, non psicoterapeuta. Mi occupo di sostegno psicologico e consulenza; se emerge un bisogno diverso, valutiamo insieme a chi rivolgerci.</p></details></div></div></section>
@@ -231,7 +232,7 @@
   <div class="wrap grid-2">
     <div>
       <h2>Parliamone in una call conoscitiva</h2>
-      <p class="lead">Per informazioni sui colloqui in presenza e sulla disponibilità in Via Marcona 24, puoi richiedere un ricontatto. La call conoscitiva di 20 minuti è informativa, non un colloquio clinico.</p>
+      <p class="lead">Per informazioni sui colloqui in presenza e sulla disponibilità in Via Marcona 24 puoi usare il modulo, WhatsApp, il telefono o l'email. La call conoscitiva di 20 minuti è informativa, non un colloquio clinico.</p>
     </div>
     <div class="local-lead-card" id="local-form-panel" hidden>
       <h3 id="local-form-title">Richiedi un ricontatto</h3>
@@ -262,11 +263,33 @@
         <span><small>Email</small>francescomaragliulo@gmail.com</span>
       </a>
     </div>
+    <form class="uyl-form-card uyl-form" data-contact-form novalidate>
+      <h3>Oppure scrivimi da qui</h3>
+      <p class="uyl-form-note">Nome e un recapito bastano. Nel messaggio non inserire dettagli sulla salute, sintomi o diagnosi: se vorrai, ne parliamo a voce.</p>
+      <p class="uyl-form-error" role="alert" hidden></p>
+      <div class="uyl-fields">
+        <label>Nome *<input name="nome" autocomplete="name" maxlength="80" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" maxlength="180" inputmode="email"></label>
+        <label>Telefono<input name="telefono" type="tel" autocomplete="tel" maxlength="24" inputmode="tel"></label>
+      </div>
+      <p class="uyl-form-hint">Indica almeno un recapito, email o telefono.</p>
+      <fieldset>
+        <legend>Preferenza *</legend>
+        <label><input type="radio" name="preferenza" value="In studio a Milano il mercoledì" required> In studio a Milano il mercoledì</label>
+        <label><input type="radio" name="preferenza" value="Online"> Online</label>
+      </fieldset>
+      <label class="uyl-message">Messaggio <span>facoltativo</span><textarea name="messaggio" maxlength="500" rows="3" aria-describedby="marcona-form-health"></textarea></label>
+      <p class="uyl-form-hint" id="marcona-form-health">Non scrivere informazioni sulla salute.</p>
+      <label class="uyl-check"><input name="privacy" type="checkbox" value="acconsento" required><span>Ho letto l'<a href="/privacy-policy.html#modulo-contatto" target="_blank" rel="noopener noreferrer">informativa privacy</a> e acconsento al trattamento dei dati di contatto, anche se possono indicare in modo indiretto un interesse per un sostegno psicologico, solo per rispondere a questa richiesta. *</span></label>
+      <div class="uyl-honey" aria-hidden="true"><label>Azienda<input name="_gotcha" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-wa" type="submit"><span>Invia il messaggio</span></button>
+      <p class="uyl-form-hint">Ti rispondo io, di solito in giornata. Ci organizziamo per una call conoscitiva di 20 minuti, gratuita e senza impegno.</p>
+    </form>
   </div>
 </section>
 
 
-<div class="wrap"><p class="byline">Scritto da <a href="/chi-sono/">Francesco Maragliulo</a>, psicologo iscritto all'Albo della Lombardia n. 27664. Ultimo aggiornamento: 2 dicembre 2026.</p></div>
+<div class="wrap"><p class="byline">Scritto da <a href="/chi-sono/">Francesco Maragliulo</a>, psicologo iscritto all'Albo della Lombardia n. 27664. Ultimo aggiornamento: 3 dicembre 2026.</p></div>
 </main>
 
 <footer class="foot">
@@ -311,7 +334,7 @@
 </footer>
 
 <div class="cookie" id="cookie" role="dialog" aria-label="Scelte sui cookie" hidden>
-  <p>Con il tuo consenso usiamo Google Analytics per le statistiche e, sulle pagine abilitate, il Pixel di Meta per misurare le campagne. Con «Rifiuta tutti» usi solo i cookie necessari. <a href="/cookie-policy.html#preferenze-cookie">Personalizza le scelte e leggi l’informativa</a></p>
+  <p>Con il tuo consenso usiamo Google Analytics per le statistiche e, sulle pagine abilitate, Google Ads e il Pixel di Meta per misurare le campagne. Con «Rifiuta tutti» usi solo i cookie necessari. <a href="/cookie-policy.html#preferenze-cookie">Personalizza le scelte e leggi l’informativa</a></p>
   <div class="cookie-actions">
     <button id="cookie-no" type="button">Rifiuta tutti</button>
     <button id="cookie-ok" type="button">Accetta tutti</button>
@@ -320,7 +343,9 @@
 
 <div class="sticky-cta whatsapp-float" id="sticky"><a class="btn btn-wa" data-contatto="whatsapp-sticky" href="https://wa.me/393314980002?text=Ciao%20Francesco%2C%20ho%20visto%20il%20tuo%20sito%20e%20vorrei%20prenotare%20una%20chiamata%20conoscitiva%20di%2020%20minuti." target="_blank" rel="noopener" aria-label="Scrivimi su WhatsApp" title="Scrivimi su WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.563 4.14 1.535 5.875L0 24l6.334-1.507A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.95 9.95 0 0 1-5.303-1.41l-.381-.225-3.762.895.952-3.653-.248-.386A9.95 9.95 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm5.472-7.618c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg></a></div>
 
-<script src="/assets/site.js?v=20261202b" defer></script>
+<script src="/assets/site.js?v=20261203a" defer></script>
+<script src="/assets/contact-config.js?v=20261203a" defer></script>
+<script src="/assets/contact-form.js?v=20261203a" defer></script>
 <script src="/assets/local-form.js?v=20261201" defer></script>
 </body>
 </html>

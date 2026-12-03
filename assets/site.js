@@ -5,41 +5,54 @@
   var GA_ID = 'G-ZEHNGYS0Z9';
   function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function set(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+  var ADS_ID = 'AW-795587147';
+  var ADS_SEND_TO = 'AW-795587147/FUH8CPriwMQdEMvkrvsC';
+  var LEAD_KEY = 'uyl_contact_conversion';
+  var TX_KEY = 'uyl_contact_tx';
   var isLocalLanding = document.body.hasAttribute('data-local-contact');
   var isManagerLanding = document.body.classList.contains('manager-landing');
   var isExpatLanding = /^\/psicologo-online-italiani-estero(?:\/|$)/.test(location.pathname);
+  var isThanksPage = /^\/grazie\/?$/.test(location.pathname);
   var isProductionDomain = /^(?:www\.)?updateyourlife\.it$/.test(location.hostname);
 
-  // Consent Mode v2 Basic: la coda è locale finché le statistiche sono disattivate.
+  // Pagine la cui informativa esclude Google Ads: la scelta pubblicitaria resta salvata e vale sulle altre pagine.
+  function adsMeasurementAllowed() {
+    return !isExpatLanding && !isManagerLanding;
+  }
+
+  // Consent Mode v2 in modalità base: prima della scelta tutto è denied e i tag non partono.
+  // La scelta «misurazione pubblicitaria» concede o nega ad_storage, ad_user_data e ad_personalization.
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-  function googleConsent(analytics) {
+  function googleConsent(analytics, marketing) {
+    var ads = marketing && adsMeasurementAllowed() ? 'granted' : 'denied';
     return {
       analytics_storage: analytics ? 'granted' : 'denied',
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied'
+      ad_storage: ads,
+      ad_user_data: ads,
+      ad_personalization: ads
     };
   }
-  gtag('consent', 'default', googleConsent(false));
+  gtag('set', 'ads_data_redaction', true);
+  gtag('consent', 'default', googleConsent(false, false));
 
   // Sulla landing manager usiamo solo statistiche del traffico, non dettagli dei moduli.
   // Le anteprime Vercel non devono inquinare la proprietà GA4 di produzione.
+  function reducedReferrer() {
+    try {
+      if (!document.referrer) return '';
+      var ref = new URL(document.referrer);
+      if (ref.protocol === 'https:' || ref.protocol === 'http:') return ref.origin + '/';
+    } catch (_) {}
+    return '';
+  }
   function managerGAConfig() {
     var config = {
       page_location: 'https://www.updateyourlife.it/psicologo-per-manager/',
       page_title: 'Psicologo per manager | Update Your Life',
       // Mai inoltrare a GA4 un referrer completo, che potrebbe contenere query o identificativi.
-      page_referrer: ''
+      page_referrer: reducedReferrer()
     };
-    try {
-      if (document.referrer) {
-        var ref = new URL(document.referrer);
-        if (ref.protocol === 'https:' || ref.protocol === 'http:') {
-          config.page_referrer = ref.origin + '/';
-        }
-      }
-    } catch (_) {}
     var query = new URLSearchParams(location.search);
     // Solo etichette neutre, non identificativi personali o query arbitrarie.
     var source = query.get('utm_source') || '';
@@ -58,10 +71,25 @@
     }
     return config;
   }
-  function loadGA() {
-    if (isLocalLanding || window._gaLoaded || !isProductionDomain) return;
-    window._gaLoaded = true;
-    gtag('js', new Date());
+  // Sede e pagina di conferma: niente query (gclid, termini di ricerca) e niente referrer completo verso GA4.
+  function sensitivePageConfig() {
+    var config = {
+      page_location: location.origin + location.pathname,
+      page_referrer: reducedReferrer()
+    };
+    if (!isLocalLanding) return config;
+    var query = new URLSearchParams(location.search);
+    var campaign = query.get('utm_campaign') || '';
+    var content = query.get('utm_content') || '';
+    if (query.get('utm_source') === 'google' && query.get('utm_medium') === 'cpc') {
+      config.campaign_source = 'google';
+      config.campaign_medium = 'cpc';
+      if (/^[a-z0-9_-]{1,48}$/.test(campaign)) config.campaign_name = campaign;
+      if (/^[a-z0-9_-]{1,48}$/.test(content)) config.campaign_content = content;
+    }
+    return config;
+  }
+  function gaConfig() {
     var config = {
       anonymize_ip: true,
       allow_google_signals: false,
@@ -69,12 +97,10 @@
     };
     if (isManagerLanding) Object.assign(config, managerGAConfig());
     if (isExpatLanding) {
-      // Only consented traffic statistics, no advertising consent or contact events.
-      gtag('set', 'ads_data_redaction', true);
+      // Solo statistiche di traffico con consenso. Nessun evento di contatto e nessun tag Ads.
       config.page_location = location.origin + location.pathname;
       config.page_title = 'Informazioni | Update Your Life';
       config.page_referrer = '';
-      // Keep only the known neutral campaign labels; no arbitrary query values.
       var expatQuery = new URLSearchParams(location.search);
       if (expatQuery.get('utm_source') === 'google' &&
           expatQuery.get('utm_medium') === 'cpc' &&
@@ -88,11 +114,65 @@
         }
       }
     }
-    gtag('config', GA_ID, config);
+    if (isLocalLanding || isThanksPage) Object.assign(config, sensitivePageConfig());
+    return config;
+  }
+  function loadGoogleTags() {
+    // Il tag reale parte solo sul dominio di produzione, dopo il consenso. In locale resta la coda dataLayer.
+    if (!isProductionDomain) return;
+    var needGA = analyticsAllowed && !window._gaLoaded;
+    var needAds = marketingAllowed && adsMeasurementAllowed() && !window._adsLoaded;
+    if (!needGA && !needAds) return;
+    gtag('set', 'ads_data_redaction', !(needAds || window._adsLoaded));
+    gtag('js', new Date());
+    if (needGA) {
+      gtag('config', GA_ID, gaConfig());
+      window._gaLoaded = true;
+    }
+    if (needAds) {
+      gtag('config', ADS_ID, { allow_enhanced_conversions: false });
+      window._adsLoaded = true;
+    }
+    if (window._gtagScript) return;
+    window._gtagScript = true;
     var s = document.createElement('script');
-    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + (needGA ? GA_ID : ADS_ID);
     if (isExpatLanding) s.referrerPolicy = 'no-referrer';
     document.head.appendChild(s);
+  }
+  function fireLeadIfNeeded() {
+    if (!isThanksPage) return;
+    var state;
+    try { state = sessionStorage.getItem(LEAD_KEY); } catch (e) { return; }
+    if (!state || state === 'done') return;
+    var needGa = state === 'pending' || state === 'ga';
+    var needAds = state === 'pending' || state === 'ads';
+    var gaDone = !needGa;
+    var adsDone = !needAds;
+    var analyticsChoice = get(ANALYTICS_KEY);
+    var marketingChoice = get(MARKETING_KEY);
+    var gaReady = analyticsAllowed && (window._gaLoaded || !isProductionDomain);
+    var adsReady = marketingAllowed && adsMeasurementAllowed() && (window._adsLoaded || !isProductionDomain);
+    var tx;
+    try { tx = sessionStorage.getItem(TX_KEY) || undefined; } catch (e) { tx = undefined; }
+    if (needGa && gaReady) {
+      gtag('event', 'generate_lead', { form_id: 'contatto', lead_source: 'modulo_contatto' });
+      gaDone = true;
+    } else if (needGa && analyticsChoice === 'necessary') gaDone = true;
+    if (needAds && adsReady) {
+      var conversion = { send_to: ADS_SEND_TO };
+      if (tx) conversion.transaction_id = tx;
+      gtag('event', 'conversion', conversion);
+      adsDone = true;
+    } else if (needAds && (marketingChoice === 'denied' || !adsMeasurementAllowed())) adsDone = true;
+    try {
+      if (gaDone && adsDone) {
+        sessionStorage.removeItem(LEAD_KEY);
+        sessionStorage.removeItem(TX_KEY);
+      } else if (gaDone) sessionStorage.setItem(LEAD_KEY, 'ads');
+      else if (adsDone) sessionStorage.setItem(LEAD_KEY, 'ga');
+    } catch (e) {}
   }
 
   var pixelId = document.body.getAttribute('data-meta-pixel');
@@ -189,13 +269,17 @@
 
   function applyPreferences(analytics, marketing) {
     var hadAnalytics = analyticsAllowed;
+    var hadMarketing = marketingAllowed;
     analyticsAllowed = analytics === 'all';
     marketingAllowed = marketing === 'granted';
     window['ga-disable-' + GA_ID] = !analyticsAllowed;
-    if (analytics || hadAnalytics) gtag('consent', 'update', googleConsent(analyticsAllowed && !isLocalLanding));
-    if (analyticsAllowed) loadGA();
+    if (analytics || marketing || hadAnalytics || hadMarketing) {
+      gtag('consent', 'update', googleConsent(analyticsAllowed, marketingAllowed));
+    }
+    if (analyticsAllowed || (marketingAllowed && adsMeasurementAllowed())) loadGoogleTags();
     if (marketingAllowed) loadPixel();
     applyPixelConsent();
+    fireLeadIfNeeded();
   }
 
   function syncPreferences() {
@@ -219,7 +303,7 @@
     set(MARKETING_KEY, marketing);
     applyPreferences(analytics, marketing);
     if (analytics === 'necessary') clearFirstPartyCookies(['_ga', '_ga_' + GA_ID.slice(2)]);
-    if (marketing === 'denied') clearFirstPartyCookies(['_fbp', '_fbc']);
+    if (marketing === 'denied') clearFirstPartyCookies(['_fbp', '_fbc', '_gcl_aw', '_gcl_au', '_gcl_dc', '_gcl_gs']);
     if (banner) banner.hidden = true;
     if (form) {
       analyticsOption.checked = analyticsAllowed;
@@ -277,10 +361,12 @@
     }
   }
 
-  // Contatti: traccia solo il clic, non una richiesta realmente ricevuta.
+  // Contatti: traccia solo il clic, non una richiesta realmente ricevuta e non i campi dei moduli.
   // L'evento viene inviato solo dopo il consenso ai cookie analitici.
+  // Manager e italiani all'estero restano esclusi: l'informativa di quelle pagine non prevede eventi di contatto.
+  // Le pagine di sede sì: il clic non contiene recapiti né testo.
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('[data-contatto]'); if (!a || !analyticsAllowed || !isProductionDomain || !window._gaLoaded || !window.gtag || isManagerLanding || isExpatLanding || isLocalLanding) return;
+    var a = e.target.closest && e.target.closest('[data-contatto]'); if (!a || !analyticsAllowed || !isProductionDomain || !window._gaLoaded || !window.gtag || isManagerLanding || isExpatLanding) return;
     var m = a.getAttribute('data-contatto');
     gtag('event', 'contact_click', { metodo: m.split('-')[0], posizione: m });
   });
