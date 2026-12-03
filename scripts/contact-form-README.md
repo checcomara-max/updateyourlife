@@ -1,12 +1,12 @@
 # Modulo di contatto e conversione Google Ads
 
-Il modulo è in homepage, su `/psicologo-online-milano/` e su `/psicologo-porta-vittoria-milano/`. WhatsApp, telefono ed email restano. L'endpoint sta solo in `assets/contact-config.js`. Finché l'URL contiene `SOSTITUISCI`, in produzione il modulo non invia nulla e invita a usare WhatsApp. In locale (`localhost` o `127.0.0.1`) un invio valido simula il successo, così si può provare il percorso senza un account.
+Il modulo è in homepage, su `/psicologo-online-milano/` e su `/psicologo-porta-vittoria-milano/`. WhatsApp, telefono ed email restano. L'endpoint Formward è già in `assets/contact-config.js`. Se quell'URL contenesse di nuovo `SOSTITUISCI`, in produzione il modulo non invierebbe nulla e inviterebbe a usare WhatsApp; in locale (`localhost` o `127.0.0.1`) un invio valido simulerebbe il successo.
 
 ## Cosa creare
 
 1. Aprire un account su [formward.eu](https://formward.eu). È il backend scelto perché dichiara di conservare gli invii in Svezia (UE): Hostup AB per applicazione e database, email di notifica tramite Mailjet nell'UE. Formspree e Web3Forms conservano i dati negli Stati Uniti; Formspark li tiene in AWS Irlanda. Se preferisci un altro fornitore HTTPS, sostituisci l'URL in `assets/contact-config.js`: il sito accetta una risposta 2xx il cui JSON non abbia `ok: false`.
 2. Creare un modulo e copiare l'ID, il tratto dopo `/f/`.
-3. In `assets/contact-config.js` sostituire `SOSTITUISCI` in `https://forms.formward.eu/f/SOSTITUISCI`.
+3. L'ID del modulo è già in `assets/contact-config.js`. Non va rimesso il segnaposto `SOSTITUISCI`.
 4. Nelle origini consentite del modulo inserire `https://www.updateyourlife.it` e `https://updateyourlife.it`.
 5. Impostare la notifica email su francescomaragliulo@gmail.com. Gmail è Google: una copia del messaggio può uscire dall'UE. È già descritto nell'informativa, da confermare con il consulente.
 6. Non attivare Cloudflare Turnstile: è un fornitore extra-UE. Il modulo ha già il campo honeypot `_gotcha`.
