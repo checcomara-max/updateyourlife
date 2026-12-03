@@ -1,7 +1,9 @@
 /* Modulo di contatto — unica configurazione del backend.
-   Endpoint Formward del modulo di contatto (istruzioni in scripts/contact-form-README.md).
-   I campi del modulo non vanno mai inviati a Google Analytics o Google Ads: ci pensa la pagina /grazie/. */
+   Web app Google Apps Script già usata dai moduli manager, estero e sedi
+   (Esegui come me, accesso Chiunque). Istruzioni: scripts/contact-form-README.md.
+   I campi non vanno mai inviati a Google Analytics o Google Ads: ci pensa /grazie/. */
 window.UYL_CONTACT = {
-  endpoint: 'https://forms.formward.eu/f/d81ca22c-d8ad-482d-a791-cc19adcd0ecf',
-  thanksPath: '/grazie/'
+  endpoint: 'https://script.google.com/macros/s/AKfycbwrSn79Vrv8rxL6Mw1aymgo4FUdsRxyuYzhfdZCTSzqIRY1RSW7yM-wjaGW0KveCFRI/exec',
+  thanksPath: '/grazie/',
+  privacyVersion: '2026-12-03'
 };

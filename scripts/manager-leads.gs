@@ -1,4 +1,5 @@
 /**
+ * Copia precedente. La versione da incollare in Code.gs, con anche contact-v1, è scripts/apps-script-contatti.gs.
  * Backend separato per le richieste manager, da distribuire come Web App.
  * Google Apps Script -> Esegui come ME -> accesso CHIUNQUE.
  * Nessun foglio Google. Nessun dato clinico chiesto.
