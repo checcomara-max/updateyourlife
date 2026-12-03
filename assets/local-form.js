@@ -15,7 +15,6 @@
   // Non mostrare un modulo non operativo. I recapiti diretti rimangono visibili.
   fetch(ENDPOINT, {cache:'no-store'}).then(function(r){if(!r.ok) throw Error('status'); return r.json();}).then(function(d){if(d.upstreamReady === true && d.version === '2026-12-01') panel.hidden=false;}).catch(function(){});
   var err = document.getElementById('manager-form-error');
-  var done = document.getElementById('manager-form-success');
   var btn = document.getElementById('manager-form-submit');
   var label = btn.querySelector('span');
   var startedAt = Date.now();
@@ -73,15 +72,17 @@
     })
     .then(function(reply) {
       if (!reply || reply.success !== true) throw Error('server');
-      f.hidden = true;
-      document.getElementById('manager-success-name').textContent = nome;
-      done.hidden = false; done.focus();
-      // Nessun evento di contatto verso Analytics, Meta o Google Ads.
+      // Stesso segno della pagina /grazie/: lì partono generate_lead e la conversione, solo col consenso. Nessun campo del modulo.
+      try {
+        sessionStorage.setItem('uyl_contact_conversion', 'pending');
+        sessionStorage.setItem('uyl_contact_tx', Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
+      } catch (e) {}
+      location.assign('/grazie/');
     })
     .catch(function(error) {
       var reason = error && /^HTTP [0-9]{3}$/.test(error.message || '') ? ' (' + error.message + ')' : '';
       fail("Non posso confermare che la richiesta sia stata ricevuta" + reason + ". Puoi scrivermi direttamente su WhatsApp usando il pulsante qui sotto.");
-    })
-    .finally(function() { btn.disabled = false; label.textContent = 'Chiedi di essere ricontattato'; });
+      btn.disabled = false; label.textContent = 'Chiedi di essere ricontattato';
+    });
   });
 })();
