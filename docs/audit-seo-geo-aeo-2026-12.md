@@ -173,3 +173,17 @@ Conclusione: non si batte Unobravo su "psicologo Milano" nel breve. Si vince sul
 4. Le 2-3 fermate più comode (da verificare su ATM) e 3-4 foto dello studio.
 5. Link ai profili esistenti (MioDottore, GuidaPsicologi, ICF, SIBIG…) per `sameAs`.
 6. Decisione su GPTBot/ClaudeBot (G5) e sul bonus psicologo (§6).
+
+---
+
+## 10. Stato (aggiornato il 13/12/2026)
+
+Fatto:
+- L10 (in parte): scheda Google in `hasMap`/`sameAs` dello studio e del `MedicalBusiness`, che ora ha anche l'indirizzo, `priceRange`, `areaServed` Milano + Italia e la foto dello studio. MioDottore aggiunto a `sameAs` del `Person`. Mancano ancora le coordinate `geo`, da copiare dal pin su Google Maps.
+- L11: pagina Porta Vittoria con foto reale, sezione "Come si arriva in Via Marcona 24?" (tram 9 e 27, M4/Passante Dateo, piano -1 senza ascensore), tariffa e 3 FAQ nuove.
+- L12: tolto il `Person` duplicato dalla pagina Porta Vittoria.
+- L15: Via Monti Sabini tolta da `CLAUDE.md`.
+- G2: `llms.txt` completo, con blocco "Fatti chiave".
+- 6 title accorciati a ≤ 60 caratteri.
+
+Da fare: L1-L9 (scheda Google, Bing Places, Apple, directory), Doctolib in `sameAs` quando è attivo, G3 ("In breve" e H2 a domanda: proposta con anteprima), G4, G5, G7.
