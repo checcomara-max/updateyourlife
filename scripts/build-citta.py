@@ -431,7 +431,7 @@ def build(c, tpl, today):
       <p class="lead">{esc(c['lead'])}</p>
       <p class="note">La disponibilità dei colloqui è subordinata alle norme applicabili e alla copertura professionale nel Paese in cui ti trovi.</p>
       <div class="author">
-        <img src="/img/francesco-maragliulo-avatar.webp" width="240" height="240" alt="" fetchpriority="high">
+        <img src="/img/francesco-maragliulo-avatar.webp" width="240" height="240" alt="Francesco Maragliulo, psicologo" fetchpriority="high">
         <p><b>Francesco Maragliulo</b>, psicologo iscritto all'Albo della Lombardia n. 27664. Colloqui online solo in italiano.</p>
       </div>
       <div class="actions">{form_cta}

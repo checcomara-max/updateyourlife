@@ -104,6 +104,7 @@ for (const file of files) {
     const tag = m[0];
     const src = tag.match(/src=["']([^"']+)/)?.[1] || '';
     if (!/\salt=/.test(tag)) err(r, `img senza alt: ${src}`);
+    else if (/\salt=["']["']/.test(tag)) warn(r, `img con alt vuoto (Bing lo segnala come mancante): ${src}`);
     if (!/\swidth=/.test(tag) || !/\sheight=/.test(tag)) err(r, `img senza width/height: ${src}`);
     if (!src.startsWith('data:') && !/loading=["']lazy/.test(tag) && !/fetchpriority=["']high/.test(tag))
       warn(r, `img senza loading="lazy" (ok solo se above the fold): ${src}`);
