@@ -359,13 +359,14 @@ def build(c, tpl, today):
     form_cta = '\n        <a class="btn btn-wa" href="#inizia">Richiedi una call conoscitiva</a>' if local else ''
     local_section = ''
     if local:
-        question, answer, source, label = local
         local_section = f'''<section class="section" id="servizi-locali">
   <div class="wrap">
     <div class="prose">
-      <h2>{esc(question)}</h2>
-      <p>{esc(answer)}</p>
-      <p><a class="tlink" href="{esc(source)}">{esc(label)}</a></p>
+      <h2>{esc(local['question'])}</h2>
+      <p>{esc(local['answer'])}</p>
+      <p><a class="tlink" href="{esc(local['source'])}">{esc(local['label'])}</a></p>
+      <p>{inline_links(local['more'])}</p>
+      <p>{esc(LOCAL_EMERG)}</p>
     </div>
   </div>
 </section>
@@ -564,23 +565,34 @@ def build(c, tpl, today):
 
 
 # Pagine con contenuto locale originale e usate come destinazioni Google Ads.
+# Sezione #servizi-locali: domanda (h2), risposta, link alla fonte ufficiale, paragrafo
+# aggiuntivo ('more', link in forma [testo](url)) e, uguale per tutte, la frase sul 112.
+LOCAL_EMERG = 'In caso di pericolo immediato, contatta i servizi di emergenza locali al 112: la call conoscitiva non è un servizio di emergenza.'
 LOCAL_GUIDES = {
-    'germania': (
-        'Come orientarti tra i servizi in Germania?',
-        'Se hai un’assicurazione sanitaria pubblica in Germania, puoi cercare un primo colloquio di valutazione (Psychotherapeutische Sprechstunde) partendo dal portale 116117. Prima di fissarlo, chiedi in quali lingue si svolge e come funziona la copertura. Se preferisci un colloquio privato online in italiano, possiamo verificare la disponibilità nella tua situazione.',
-        'https://www.116117.de/de/psychotherapie.php', '116117: guida alla psicoterapia in Germania',
+    'germania': dict(
+        question='Come orientarti tra i servizi in Germania?',
+        answer='Se hai un’assicurazione sanitaria pubblica in Germania, puoi cercare un primo colloquio di valutazione (Psychotherapeutische Sprechstunde) partendo dal portale 116117. Prima di fissarlo, chiedi in quali lingue si svolge e come funziona la copertura. Se preferisci un colloquio privato online in italiano, possiamo verificare la disponibilità nella tua situazione.',
+        source='https://www.116117.de/de/psychotherapie.php', label='116117: guida alla psicoterapia in Germania',
+        more='Se non sai come orientarti fra le opzioni, il [Ministero federale della salute spiega la Psychotherapeutische Sprechstunde](https://www.bundesgesundheitsministerium.de/service/begriffe-von-a-z/p/psychotherapeutische-sprechstunde/seite), il primo colloquio di valutazione psicoterapeutica. Si tratta di un servizio distinto dal sostegno psicologico privato che offro: il mio studio è a Milano, non in Germania.',
     ),
-    'parigi': (
-        'Quali opzioni hai se cerchi uno psicologo a Parigi?',
-        'Se sei coperto dall’Assurance Maladie, puoi consultare l’elenco degli psicologi aderenti a Mon soutien psy e contattarli direttamente. Prima di fissare un appuntamento, chiedi al singolo studio se riceve in italiano. Se vivi fuori Parigi o preferisci la videochiamata, nella call possiamo verificare se un colloquio online è disponibile per te.',
-        'https://www.ameli.fr/psychologue/exercice-professionnel/parcours-prise-en-charge-patient-mon-soutien-psy', 'Assurance Maladie: come funziona Mon soutien psy',
+    'parigi': dict(
+        question='Quali opzioni hai se cerchi uno psicologo a Parigi?',
+        answer='Se sei coperto dall’Assurance Maladie, puoi consultare l’elenco degli psicologi aderenti a Mon soutien psy e contattarli direttamente. Prima di fissare un appuntamento, chiedi al singolo studio se riceve in italiano. Se vivi fuori Parigi o preferisci la videochiamata, nella call possiamo verificare se un colloquio online è disponibile per te.',
+        source='https://www.ameli.fr/psychologue/exercice-professionnel/parcours-prise-en-charge-patient-mon-soutien-psy', label='Assurance Maladie: come funziona Mon soutien psy',
+        more='Se preferisci incontrare qualcuno di persona in Francia, il [Consolato generale d’Italia a Parigi pubblica un elenco di medici e psicologi](https://consparigi.esteri.it/it/chi-siamo/gli-uffici/informazioni-utili/liste-professionisti/medici-e-psicologi/). Puoi usarlo come punto di partenza, verificando lingua, qualifiche e disponibilità. Il mio studio è a Milano, non a Parigi.',
     ),
-    'spagna': (
-        'Come cercare supporto psicologico in Spagna?',
-        'Se vuoi orientarti nel sistema sanitario pubblico spagnolo, puoi chiedere al tuo centro de salud come accedere ai servizi di salute mentale nella tua comunità autonoma. Se stai valutando un colloquio online in italiano, dimmi dove vivi. La Spagna peninsulare e le Baleari hanno lo stesso orario dell’Italia, mentre alle Canarie è un’ora prima.',
-        'https://www.sanidad.gob.es/areas/calidadAsistencial/estrategias/saludMental/home.htm', 'Ministerio de Sanidad: salute mentale',
+    'spagna': dict(
+        question='Come cercare supporto psicologico in Spagna?',
+        answer='Se vuoi orientarti nel sistema sanitario pubblico spagnolo, puoi chiedere al tuo centro de salud come accedere ai servizi di salute mentale nella tua comunità autonoma. Se stai valutando un colloquio online in italiano, dimmi dove vivi. La Spagna peninsulare e le Baleari hanno lo stesso orario dell’Italia, mentre alle Canarie è un’ora prima.',
+        source='https://www.sanidad.gob.es/areas/calidadAsistencial/estrategias/saludMental/home.htm', label='Ministerio de Sanidad: salute mentale',
+        more='Se ti sei trasferito da poco, chiedi al centro de salud di riferimento quali sono i passaggi previsti nella tua comunità autonoma. Per un colloquio privato verifica prima qualifiche, lingua e costi. Il mio studio è a Milano, non in Spagna; prima di iniziare valuto con te la possibilità di lavorare a distanza.',
     ),
 }
+
+
+def inline_links(text):
+    """Escape del testo e link in forma [testo](url) trasformati in <a href>."""
+    return re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: A(m.group(2), m.group(1)), esc(text))
 
 
 def hub_block():
@@ -606,8 +618,11 @@ def hub_block():
 
 
 def without_modified_date(html):
+    """Toglie ciò che non è contenuto: date di aggiornamento e versione degli asset
+    (?v=..., presa dall'hub: cambia quando cambia lo stile, non il testo della pagina)."""
     html = re.sub(r'"dateModified": "[^"]+"', '', html)
-    return re.sub(r'Ultimo aggiornamento: [^.]+\.', '', html)
+    html = re.sub(r'Ultimo aggiornamento: [^.]+\.', '', html)
+    return re.sub(r'(/assets/[^"?]+)\?v=[^"]*', r'\1', html)
 
 
 def main():
@@ -622,7 +637,8 @@ def main():
         path = os.path.join(d, 'index.html')
         new = build(c, tpl, today)
         old = open(path, encoding='utf8').read() if os.path.exists(path) else ''
-        # dateModified cambia solo se cambia il contenuto
+        # Se il contenuto non cambia la pagina resta com'è (date e versione CSS comprese):
+        # dateModified e "Ultimo aggiornamento" cambiano solo quando cambia il contenuto.
         if old and without_modified_date(old) == without_modified_date(new):
             continue
         open(path, 'w', encoding='utf8').write(new)
