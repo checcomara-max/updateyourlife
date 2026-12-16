@@ -119,7 +119,7 @@ Non c'è `favicon.ico` né `<link rel="icon">` né `apple-touch-icon`. Google mo
 1. **Apple Business:** attendere la verifica del dominio (record TXT già inserito su Register.it), poi aggiungere la sede.
 2. **Bing Places:** descrizione da 455 caratteri, email, risincronizzazione con Google.
 3. **Google Business Profile:** stessa descrizione, giorni e orari reali (oggi solo il mercoledì), sito → pagina Porta Vittoria, servizi con prezzo.
-4. **SIBiG:** chiedere la riga "riceve in Via Marcona 24" e il link al sito (A1).
+4. ~~**SIBiG:** chiedere la riga "riceve in Via Marcona 24" e il link al sito (A1).~~ Fatto il 16/12.
 5. **LinkedIn, Instagram, MioDottore, GuidaPsicologi:** link al sito e indirizzo identico (A2).
 6. **Doctolib:** quando è attivo, mandare l'URL per il `sameAs`.
 7. **Recensioni:** continuare a chiederle con naturalezza, senza incentivi.
@@ -142,7 +142,7 @@ Non c'è `favicon.ico` né `<link rel="icon">` né `apple-touch-icon`. Google mo
 ## Stato (16 dicembre 2026, sera)
 
 Fatto e pubblicato:
-- **A1**: frase "piano -1 di Via Marcona 24, lo stesso stabile della scuola SIBiG dove insegno" nella pagina Porta Vittoria (testo e FAQ), nel `Place` (home, Milano, Porta Vittoria) e in `llms.txt`. **Resta da fare (Francesco):** la riga sulla pagina docente SIBiG.
+- **A1**: frase "piano -1 di Via Marcona 24, lo stesso stabile della scuola SIBiG dove insegno" nella pagina Porta Vittoria (testo e FAQ), nel `Place` (home, Milano, Porta Vittoria) e in `llms.txt`. **Pagina docente SIBiG aggiornata (verificata il 16/12):** bio che apre con "riceve in Via Marcona 24 […] lo studio è al piano -1 dello stesso stabile in cui ha sede la SIBiG", link seguibili a https://www.updateyourlife.it/ e alla pagina Porta Vittoria.
 - **A3**: favicon con le iniziali FM (`favicon.ico`, `icon-192.png`, `apple-touch-icon.png`) su tutte le pagine pubbliche.
 - **A4**: nodo `Person` compatto e identico su 32 pagine, anche nel generatore delle pagine città.
 - **A5**: FAQ "Quanto costa?" (da 75 €; under 30 e coaching con tariffa diversa comunicata nella call; link alla detrazione dove si applica) su ansia, autostima, relazioni, momenti, stress e coaching personale.
