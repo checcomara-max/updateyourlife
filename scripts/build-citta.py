@@ -372,9 +372,10 @@ def chrome(tpl, has_form):
 def build(c, tpl, today):
     s, url = c['slug'], f'{ORIGIN}/{HUB}/{c["slug"]}/'
     local = LOCAL_GUIDES.get(s)
-    assets, header, who, wa_icon, footer = chrome(tpl, has_form=bool(local))
+    has_form = s in FORM_PAGES
+    assets, header, who, wa_icon, footer = chrome(tpl, has_form=has_form)
     robots = 'index, follow, max-image-preview:large' if local else 'noindex, follow'
-    form_cta = '\n        <a class="btn btn-wa" href="#inizia">Richiedi una call conoscitiva</a>' if local else ''
+    form_cta = '\n        <a class="btn btn-wa" href="#inizia">Richiedi una call conoscitiva</a>' if has_form else ''
     local_section = ''
     if local:
         local_section = f'''<section class="section" id="servizi-locali">
@@ -384,7 +385,7 @@ def build(c, tpl, today):
       <p>{esc(local['answer'])}</p>
       <p><a class="tlink" href="{esc(local['source'])}">{esc(local['label'])}</a></p>
       <p>{inline_links(local['more'])}</p>
-      <p>{esc(LOCAL_EMERG)}</p>
+      <p>{esc(LOCAL_EMERG.format(num=local.get('emerg_num', '112')))}</p>
     </div>
   </div>
 </section>
@@ -586,10 +587,15 @@ def build(c, tpl, today):
 {footer}'''
 
 
-# Pagine con contenuto locale originale e usate come destinazioni Google Ads.
+# Pagine con il modulo "ricontattami" (assets/expat-form.js). L'elenco delle pagine
+# ammesse è anche in assets/expat-form.js, api/expat-leads.js e nel Google Apps Script
+# pubblicato: per aggiungerne una vanno aggiornati tutti, Apps Script compreso.
+FORM_PAGES = {'germania', 'parigi', 'spagna'}
+
+# Pagine con contenuto locale originale: sono indicizzabili e linkate dall'hub.
 # Sezione #servizi-locali: domanda (h2), risposta, link alla fonte ufficiale, paragrafo
 # aggiuntivo ('more', link in forma [testo](url)) e, uguale per tutte, la frase sul 112.
-LOCAL_EMERG = 'In caso di pericolo immediato, contatta i servizi di emergenza locali al 112: la call conoscitiva non è un servizio di emergenza.'
+LOCAL_EMERG = 'In caso di pericolo immediato, contatta i servizi di emergenza locali al {num}: la call conoscitiva non è un servizio di emergenza.'
 LOCAL_GUIDES = {
     'germania': dict(
         question='Come orientarti tra i servizi in Germania?',
@@ -608,6 +614,19 @@ LOCAL_GUIDES = {
         answer='Se vuoi orientarti nel sistema sanitario pubblico spagnolo, puoi chiedere al tuo centro de salud come accedere ai servizi di salute mentale nella tua comunità autonoma. Se stai valutando un colloquio online in italiano, dimmi dove vivi. La Spagna peninsulare e le Baleari hanno lo stesso orario dell’Italia, mentre alle Canarie è un’ora prima.',
         source='https://www.sanidad.gob.es/areas/calidadAsistencial/estrategias/saludMental/home.htm', label='Ministerio de Sanidad: salute mentale',
         more='Se ti sei trasferito da poco, chiedi al centro de salud di riferimento quali sono i passaggi previsti nella tua comunità autonoma. Per un colloquio privato verifica prima qualifiche, lingua e costi. Il mio studio è a Milano: con chi vive in Spagna i colloqui li facciamo online, in videochiamata.',
+    ),
+    'londra': dict(
+        question='Come cercare supporto psicologico a Londra?',
+        answer='Se sei registrato presso un GP, il medico di base, in Inghilterra puoi rivolgerti direttamente a NHS Talking Therapies per ansia, umore basso e preoccupazioni, senza passare dal GP. Il servizio è di solito in inglese ed è per chi ha almeno 18 anni (16 in alcune zone). Se preferisci un colloquio online in italiano, possiamo iniziare con una call conoscitiva gratuita.',
+        source='https://www.nhs.uk/tests-and-treatments/talking-therapies/', label='NHS: come accedere alle talking therapies',
+        emerg_num='999 o al 112',
+        more='Se preferisci un professionista che parli italiano anche di persona, il [Consolato generale d’Italia a Londra pubblica un elenco di medici e psicologi italiani](https://conslondra.esteri.it/it/info-utili/professionisti-ed-enti/medici-chirurghi-dentisti/). Puoi usarlo come punto di partenza, verificando qualifiche e disponibilità. Il mio studio è a Milano: con chi vive a Londra i colloqui li facciamo online, in videochiamata.',
+    ),
+    'bruxelles': dict(
+        question='Come cercare supporto psicologico a Bruxelles?',
+        answer='Se sei iscritto a una mutualità belga, puoi rivolgerti direttamente a uno psicologo convenzionato con una rete di salute mentale (réseau de santé mentale), senza prescrizione del medico. Dai 24 anni la prima seduta individuale è gratuita, poi paghi una quota ridotta. Prima di fissare, chiedi in che lingua si svolgono i colloqui. Se preferisci un colloquio online in italiano, possiamo iniziare con una call conoscitiva gratuita.',
+        source='https://www.inami.fgov.be/fr/themes/soins-de-sante-cout-et-remboursement/les-prestations-de-sante-que-vous-rembourse-votre-mutualite/soins-de-sante-mentale/vos-soins-psychologiques-de-1re-ligne-rembourses-via-les-reseaux-de-sante-mentale', label='INAMI: supporto psicologico di prima linea rimborsato',
+        more='Se preferisci incontrare qualcuno di persona, il [Consolato generale d’Italia a Bruxelles pubblica un elenco di medici e psicologi](https://consbruxelles.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-italiano/modulistica-faq/). Puoi usarlo come punto di partenza, verificando lingua, qualifiche e disponibilità. Il mio studio è a Milano: con chi vive in Belgio i colloqui li facciamo online, in videochiamata.',
     ),
 }
 
