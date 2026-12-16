@@ -335,12 +335,21 @@ def data_it(iso):
     return f'{int(d)} {MESI[int(m) - 1]} {y}'
 
 
+ESTERO = 'Lavoro già da diverso tempo con italiani che vivono all\'estero.'
+
+
+def where_a(c):
+    if c['where_q'].startswith('In quali'):
+        return f"In tutte: i colloqui sono online, quindi puoi collegarti da qualunque città {c['prep']}. {ESTERO}"
+    return f'Sì. I colloqui sono online, quindi puoi collegarti da qualunque città. {ESTERO}'
+
+
 def faq_of(c):
     return [
         (c['tz_q'], c['tz_a']),
         (c['lang_q'], LANG_Q.format(lang=c['lang'])),
         ('Posso rivolgermi anche ai servizi del posto?', LOCAL_A.format(svc=c['svc'])),
-        (c['where_q'], 'La disponibilità dei colloqui dipende dalle norme applicabili e dalla copertura professionale nel Paese in cui ti trovi. Contattami per verificarla.'),
+        (c['where_q'], where_a(c)),
         ('E se sto molto male?', EMERG + c['emerg']),
     ]
 
@@ -443,7 +452,7 @@ def build(c, tpl, today):
     <div>
       <h1>{esc(c['h1'])}</h1>
       <p class="lead">{esc(c['lead'])}</p>
-      <p class="note">La disponibilità dei colloqui è subordinata alle norme applicabili e alla copertura professionale nel Paese in cui ti trovi.</p>
+      <p class="note">{ESTERO}</p>
       <div class="author">
         <img src="/img/francesco-maragliulo-avatar.webp" width="240" height="240" alt="Francesco Maragliulo, psicologo" fetchpriority="high">
         <p><b>Francesco Maragliulo</b>, psicologo iscritto all'Albo della Lombardia n. 27664. Colloqui online solo in italiano.</p>
@@ -554,7 +563,7 @@ def build(c, tpl, today):
   <div class="wrap grid-2">
     <div>
       <h2>Parliamone in una call conoscitiva</h2>
-      <p class="lead">Scrivimi per concordare una call conoscitiva di 20 minuti, gratuita e senza impegno. Indica il Paese in cui ti trovi. Non occorre raccontare il motivo della richiesta. Verifico la disponibilità del servizio prima di concordare un colloquio.</p>
+      <p class="lead">Scrivimi per concordare una call conoscitiva di 20 minuti, gratuita e senza impegno. Indica il Paese in cui ti trovi. Non occorre raccontare il motivo della richiesta. Ti rispondo personalmente e troviamo un orario compatibile con il tuo fuso.</p>
     </div>
     <div class="contact-list">
       <a class="contact-btn primary" data-contatto="whatsapp-{s}" href="{WA}" target="_blank" rel="noopener">
@@ -584,13 +593,13 @@ LOCAL_EMERG = 'In caso di pericolo immediato, contatta i servizi di emergenza lo
 LOCAL_GUIDES = {
     'germania': dict(
         question='Come orientarti tra i servizi in Germania?',
-        answer='Se hai un’assicurazione sanitaria pubblica in Germania, puoi cercare un primo colloquio di valutazione (Psychotherapeutische Sprechstunde) partendo dal portale 116117. Prima di fissarlo, chiedi in quali lingue si svolge e come funziona la copertura. Se preferisci un colloquio privato online in italiano, possiamo verificare la disponibilità nella tua situazione.',
+        answer='Se hai un’assicurazione sanitaria pubblica in Germania, puoi cercare un primo colloquio di valutazione (Psychotherapeutische Sprechstunde) partendo dal portale 116117. Prima di fissarlo, chiedi in quali lingue si svolge e come funziona la copertura. Se preferisci un colloquio privato online in italiano, possiamo iniziare con una call conoscitiva gratuita.',
         source='https://www.116117.de/de/psychotherapie.php', label='116117: guida alla psicoterapia in Germania',
         more='Se non sai come orientarti fra le opzioni, il [Ministero federale della salute spiega la Psychotherapeutische Sprechstunde](https://www.bundesgesundheitsministerium.de/service/begriffe-von-a-z/p/psychotherapeutische-sprechstunde/seite), il primo colloquio di valutazione psicoterapeutica. Si tratta di un servizio distinto dal sostegno psicologico privato che offro: il mio studio è a Milano, non in Germania.',
     ),
     'parigi': dict(
         question='Quali opzioni hai se cerchi uno psicologo a Parigi?',
-        answer='Se sei coperto dall’Assurance Maladie, puoi consultare l’elenco degli psicologi aderenti a Mon soutien psy e contattarli direttamente. Prima di fissare un appuntamento, chiedi al singolo studio se riceve in italiano. Se vivi fuori Parigi o preferisci la videochiamata, nella call possiamo verificare se un colloquio online è disponibile per te.',
+        answer='Se sei coperto dall’Assurance Maladie, puoi consultare l’elenco degli psicologi aderenti a Mon soutien psy e contattarli direttamente. Prima di fissare un appuntamento, chiedi al singolo studio se riceve in italiano. Se vivi fuori Parigi o preferisci la videochiamata, possiamo fare i colloqui online, in italiano.',
         source='https://www.ameli.fr/psychologue/exercice-professionnel/parcours-prise-en-charge-patient-mon-soutien-psy', label='Assurance Maladie: come funziona Mon soutien psy',
         more='Se preferisci incontrare qualcuno di persona in Francia, il [Consolato generale d’Italia a Parigi pubblica un elenco di medici e psicologi](https://consparigi.esteri.it/it/chi-siamo/gli-uffici/informazioni-utili/liste-professionisti/medici-e-psicologi/). Puoi usarlo come punto di partenza, verificando lingua, qualifiche e disponibilità. Il mio studio è a Milano, non a Parigi.',
     ),
@@ -598,7 +607,7 @@ LOCAL_GUIDES = {
         question='Come cercare supporto psicologico in Spagna?',
         answer='Se vuoi orientarti nel sistema sanitario pubblico spagnolo, puoi chiedere al tuo centro de salud come accedere ai servizi di salute mentale nella tua comunità autonoma. Se stai valutando un colloquio online in italiano, dimmi dove vivi. La Spagna peninsulare e le Baleari hanno lo stesso orario dell’Italia, mentre alle Canarie è un’ora prima.',
         source='https://www.sanidad.gob.es/areas/calidadAsistencial/estrategias/saludMental/home.htm', label='Ministerio de Sanidad: salute mentale',
-        more='Se ti sei trasferito da poco, chiedi al centro de salud di riferimento quali sono i passaggi previsti nella tua comunità autonoma. Per un colloquio privato verifica prima qualifiche, lingua e costi. Il mio studio è a Milano, non in Spagna; prima di iniziare valuto con te la possibilità di lavorare a distanza.',
+        more='Se ti sei trasferito da poco, chiedi al centro de salud di riferimento quali sono i passaggi previsti nella tua comunità autonoma. Per un colloquio privato verifica prima qualifiche, lingua e costi. Il mio studio è a Milano: con chi vive in Spagna i colloqui li facciamo online, in videochiamata.',
     ),
 }
 
@@ -618,12 +627,12 @@ def hub_block():
   <div class="wrap">
     <div class="prose">
       <h2>Puoi fare un colloquio in italiano dal Paese in cui vivi?</h2>
-      <p>Scrivimi indicando il Paese in cui ti trovi. Prima di fissare un colloquio verifico le norme applicabili e la copertura professionale. Nella call gratuita possiamo anche concordare un orario compatibile con il tuo fuso e capire se un colloquio in italiano risponde a quello che cerchi.</p>
+      <p>Sì. Lavoro già da diverso tempo con italiani che vivono all’estero: i colloqui si fanno online, in videochiamata, dal Paese in cui ti trovi. Nella call gratuita concordiamo un orario compatibile con il tuo fuso e capiamo se un colloquio in italiano risponde a quello che cerchi.</p>
       <p>Per questi Paesi trovi una guida ai servizi locali e agli orari:</p>
       <ul>
 {links}
       </ul>
-      <p>Se vivi altrove, <a href="#inizia">chiedimi di verificare la disponibilità</a>. Dall’Europa al Nord America e all’Australia, la differenza di orario varia con il luogo e con l’ora legale: nella call controlliamo l’orario locale per il giorno concordato.</p>
+      <p>Se vivi altrove, <a href="#inizia">scrivimi</a>: i colloqui si fanno allo stesso modo. Dall’Europa al Nord America e all’Australia, la differenza di orario varia con il luogo e con l’ora legale: nella call controlliamo l’orario locale per il giorno concordato.</p>
     </div>
   </div>
 </section>
@@ -638,6 +647,14 @@ def without_modified_date(html):
     return re.sub(r'(/assets/[^"?]+)\?v=[^"]*', r'\1', html)
 
 
+def keep_dates(new, old):
+    for pat in (r'"dateModified": "[^"]+"', r'Ultimo aggiornamento: [^.]+\.'):
+        m = re.search(pat, old)
+        if m:
+            new = re.sub(pat, lambda _: m.group(0), new, count=1)
+    return new
+
+
 def main():
     import datetime
     from zoneinfo import ZoneInfo
@@ -650,10 +667,13 @@ def main():
         path = os.path.join(d, 'index.html')
         new = build(c, tpl, today)
         old = open(path, encoding='utf8').read() if os.path.exists(path) else ''
-        # Se il contenuto non cambia la pagina resta com'è (date e versione CSS comprese):
         # dateModified e "Ultimo aggiornamento" cambiano solo quando cambia il contenuto.
+        # Se cambia soltanto la versione ?v= di un asset (CSS o JS aggiornati nell'hub),
+        # la pagina prende la nuova versione ma conserva le date che aveva.
         if old and without_modified_date(old) == without_modified_date(new):
-            continue
+            new = keep_dates(new, old)
+            if new == old:
+                continue
         open(path, 'w', encoding='utf8').write(new)
         print('scritta', c['slug'])
     block = hub_block()

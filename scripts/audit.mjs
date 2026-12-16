@@ -157,6 +157,10 @@ for (const file of files) {
     if (!sitemapUrls.includes(expectedCanonical)) err(r, `non presente in sitemap.xml (${expectedCanonical})`);
   } else if (sitemapUrls.includes(expectedCanonical)) err(r, 'noindex ma presente in sitemap.xml');
 
+  // --- Italiani all'estero: risposta sempre certa, mai verifiche su norme o coperture (tutte le pagine, FAQ e JSON-LD compresi)
+  { const m = html.match(/norme applicabili|copertura professionale|condizioni normative/i);
+    if (m) err(r, `"${m[0]}": per l'estero la risposta è "sì, lavoro già da diverso tempo con italiani che vivono all'estero" (vedi CLAUDE.md)`); }
+
   // --- Contenuti vietati (solo pagine indicizzabili, non legali)
   if (!noindex && !isLegal) {
     // FAQ (<details>) e frasi note e legittime sono escluse dal controllo

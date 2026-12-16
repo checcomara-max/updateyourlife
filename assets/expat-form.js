@@ -22,7 +22,7 @@
     <p id="expat-form-error" role="alert" hidden></p>
     <button class="btn btn-wa" id="expat-form-submit" type="submit"><span>Chiedi di essere ricontattato</span></button>
   </form>
-  <div id="expat-form-success" role="status" tabindex="-1" hidden><h3>Grazie, <span id="expat-success-name"></span>. Ho ricevuto la richiesta.</h3><p>Ti ricontatterò personalmente su WhatsApp per concordare la call, dopo aver verificato la disponibilità del servizio.</p></div>
+  <div id="expat-form-success" role="status" tabindex="-1" hidden><h3>Grazie, <span id="expat-success-name"></span>. Ho ricevuto la richiesta.</h3><p>Ti ricontatterò personalmente su WhatsApp per concordare la call.</p></div>
   <p class="note">In alternativa, scrivimi direttamente su WhatsApp qui sotto.</p>`;
   mount.prepend(panel);
   var f = document.getElementById('expat-lead-form');
