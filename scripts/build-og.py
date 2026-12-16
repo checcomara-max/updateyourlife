@@ -42,6 +42,9 @@ PAGES = [
     ('primo-colloquio-psicologo', "Primo colloquio: cosa dire, cosa aspettarsi"),
     ('burnout-sintomi-oms', "Burnout: cosa dice davvero l'OMS"),
     ('psicologo-online-funziona', "Lo psicologo online funziona?"),
+    ('psicologo-porta-vittoria-milano', 'Psicologo a Milano Dateo e Porta Vittoria, Via Marcona 24'),
+    ('faq', 'Domande frequenti sui colloqui con lo psicologo'),
+    ('marsha-linehan-accettazione-radicale', "Marsha Linehan e l'accettazione radicale"),
     ('prima-di-dimenticare', "Prima di dimenticare: 5 pagine del taccuino, in PDF"),
 ]
 
