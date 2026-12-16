@@ -136,3 +136,23 @@ Non c'è `favicon.ico` né `<link rel="icon">` né `apple-touch-icon`. Google mo
 - `robots.txt` aperto alla ricerca e all'addestramento AI sulle pagine pubbliche.
 - `llms.txt` aggiornato, IndexNow attivo, live check automatico.
 - Prestazioni: Lighthouse mobile 95-99, CLS 0, nessun JavaScript bloccante.
+
+---
+
+## Stato (16 dicembre 2026, sera)
+
+Fatto e pubblicato:
+- **A1**: frase "piano -1 di Via Marcona 24, lo stesso stabile della scuola SIBiG dove insegno" nella pagina Porta Vittoria (testo e FAQ), nel `Place` (home, Milano, Porta Vittoria) e in `llms.txt`. **Resta da fare (Francesco):** la riga sulla pagina docente SIBiG.
+- **A3**: favicon con le iniziali FM (`favicon.ico`, `icon-192.png`, `apple-touch-icon.png`) su tutte le pagine pubbliche.
+- **A4**: nodo `Person` compatto e identico su 32 pagine, anche nel generatore delle pagine città.
+- **A5**: FAQ "Quanto costa?" (da 75 €; under 30 e coaching con tariffa diversa comunicata nella call; link alla detrazione dove si applica) su ansia, autostima, relazioni, momenti, stress e coaching personale.
+- **M1**: footer con "Via Marcona 24, 20129 Milano" linkato alla pagina Porta Vittoria e "Domande frequenti" al posto del doppione "Come funziona".
+- **M2**: /faq/ con H1 "Domande frequenti sui colloqui con lo psicologo", data di aggiornamento e OG dedicata.
+- **M3**: `MedicalBusiness` con nome "Francesco Maragliulo" (alternateName "Update Your Life").
+- **M4** (in parte): title di /chi-sono/ "Francesco Maragliulo, psicologo: formazione e approccio".
+- **M5, M6**: OG dedicate per Porta Vittoria, FAQ e articolo Linehan; `FAQPage` sull'articolo Linehan.
+- **M7**: link a dipendenza affettiva (da relazioni) e Linehan (da momenti di cambiamento).
+- **M8, M9**: date aggiornate su home, /chi-sono/ e pagine modificate; alt della foto senza "nel suo studio".
+- **Bassa priorità**: foto dello studio da 800 px con `srcset` (9 pagine), `404.html`, numeri decorativi degli articoli con `aria-hidden`.
+
+Non fatto, in attesa di decisione: H1 della home, nuove pagine (costi, attacchi di panico, 730, differenze psicologo/psicoterapeuta).

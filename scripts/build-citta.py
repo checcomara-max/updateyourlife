@@ -8,6 +8,15 @@ import json, html, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HUB = 'psicologo-online-italiani-estero'
 ORIGIN = 'https://www.updateyourlife.it'
+# Nodo Person compatto, identico su tutte le pagine del sito (vedi docs/audit-seo-geo-aeo-2026-12-16.md, A4)
+PERSON = {"@type": "Person", "@id": ORIGIN + "/#person", "name": "Francesco Maragliulo", "honorificPrefix": "Dott.",
+          "jobTitle": "Psicologo", "url": ORIGIN + "/chi-sono/", "image": ORIGIN + "/img/francesco-maragliulo-psicologo-online.webp",
+          "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "Iscrizione albo professionale",
+                            "name": "Psicologo — Ordine degli Psicologi della Lombardia n. 27664", "identifier": "27664",
+                            "recognizedBy": {"@type": "Organization", "name": "Ordine degli Psicologi della Lombardia", "url": "https://www.opl.it"}},
+          "sameAs": ["https://www.linkedin.com/in/francescomaragliulo/", "https://www.instagram.com/updateyourlife_",
+                     "https://www.biogestalt.it/francesco-maragliulo/", "https://www.miodottore.it/profilo/francesco-maragliulo",
+                     "https://www.guidapsicologi.it/procard/francesco-maragliulo"]}
 WA = 'https://wa.me/393314980002?text=Ciao%20Francesco%2C%20vorrei%20organizzare%20la%20call%20conoscitiva%20di%2020%20minuti.'
 NOTE = 'Ci organizziamo per una call conoscitiva di 20 minuti, gratuita e senza impegno.'
 OPENING = 'Vivo all\'estero da anni, ma certe cose riesco a dirle solo in italiano.'
@@ -386,6 +395,7 @@ def build(c, tpl, today):
          "provider": {"@id": ORIGIN + "/#person"}, "areaServed": {"@type": c['place_type'], "name": c['area']},
          "availableLanguage": ["it"]},
         {"@type": "FAQPage", "@id": url + "#faq", "isPartOf": {"@id": url + "#webpage"}, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+        PERSON,
     ]}
     bullets = '\n'.join(f'      <li><b>{esc(b)}</b>: {esc(t)}</li>' for b, t in c['bullets'])
     faq_html = '\n'.join(f'      <details{" open" if i == 0 else ""}><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for i, (q, a) in enumerate(faq))
@@ -396,6 +406,9 @@ def build(c, tpl, today):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>{esc(c['title'])}</title>
 <meta name="description" content="{esc(c['desc'])}">
 <meta name="author" content="Francesco Maragliulo">
