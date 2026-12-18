@@ -28,7 +28,7 @@
 <meta name="twitter:image" content="https://www.updateyourlife.it/img/og/home.jpg">
 <link rel="preload" href="/assets/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261202b">
+<link rel="stylesheet" href="/assets/site.css?v=20261218">
 <link rel="stylesheet" href="/assets/contact-form.css?v=20261203c">
 <link rel="preload" as="image" href="/img/francesco-maragliulo-psicologo-online.webp" media="(min-width: 981px)">
 
@@ -60,7 +60,11 @@
       "author": {
         "@id": "https://www.updateyourlife.it/#person"
       },
-      "dateModified": "2026-12-16"
+      "dateModified": "2026-12-18T16:00:00+01:00",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": ["#in-breve"]
+      }
     },
     {
       "@type": "Person",
@@ -126,7 +130,9 @@
         "https://www.linkedin.com/in/francescomaragliulo/",
         "https://www.miodottore.it/profilo/francesco-maragliulo",
         "https://www.biogestalt.it/francesco-maragliulo/",
-        "https://www.guidapsicologi.it/procard/francesco-maragliulo"
+        "https://www.guidapsicologi.it/procard/francesco-maragliulo",
+        "https://maps.google.com/?cid=3929630532779856673",
+        "https://share.google/inwnx7XD005vM3ziI"
       ],
       "workLocation": [
         {
@@ -201,7 +207,8 @@
         {
           "@type": "Country",
           "name": "Italia"
-        }
+        },
+        "Italiani residenti all'estero"
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -232,6 +239,14 @@
             "itemOffered": {
               "@type": "Service",
               "name": "Benessere lavorativo e coaching per manager"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Sostegno psicologico online in italiano per italiani all'estero",
+              "url": "https://www.updateyourlife.it/psicologo-online-italiani-estero/"
             }
           },
           {
@@ -275,7 +290,7 @@
           "name": "Che differenza c'è tra psicologo, psicoterapeuta e coach?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sono psicologo iscritto all'Albo, non psicoterapeuta. Mi occupo di sostegno psicologico, consulenza e percorsi di crescita su emozioni, relazioni e momenti di cambiamento; da coach ICF lavoro anche su obiettivi professionali e leadership. Non tratto disturbi che richiedono una psicoterapia: se dalla call emerge questo bisogno, te lo dico con chiarezza e ti indirizzo a un collega psicoterapeuta."
+            "text": "Lo psicologo è iscritto all'Albo e si occupa di sostegno psicologico. Lo psicoterapeuta è uno psicologo o un medico con una specializzazione almeno quadriennale. Il coach lavora su obiettivi e prestazioni. Io sono psicologo, counselor e coach ICF: mi occupo di emozioni, relazioni, cambiamenti e, da coach, anche di obiettivi professionali e leadership. Se emerge un altro bisogno, lo valutiamo insieme e ti indico il professionista più adatto."
           }
         },
         {
@@ -410,6 +425,10 @@
       <h1>Psicologo: incontri online ed in presenza a Milano</h1>
       <p class="sub">A volte qualcosa si inceppa: l'ansia, una relazione che fa male, un cambiamento che spaventa, un lavoro che pesa. Nei colloqui individuali ti accompagno a ritrovare le tue risorse e a vivere con più serenità.</p>
       <p class="note">Ricevo in videochiamata e in studio in <a href="/psicologo-porta-vittoria-milano/">Via Marcona 24, Milano (Porta Vittoria / Dateo)</a>, su appuntamento.</p>
+      <aside class="cite" id="in-breve">
+        <h2>In breve</h2>
+        <p>Francesco Maragliulo è psicologo iscritto all’Ordine degli Psicologi della Lombardia n. 27664, counselor e coach ICF. Colloqui di sostegno psicologico individuale in italiano, in videochiamata e in studio a Milano, Via Marcona 24, su appuntamento. I colloqui partono da 75 €. Call conoscitiva di 20 minuti, gratuita. Ti risponde lui, di solito in giornata.</p>
+      </aside>
       <div class="actions">
         <a class="btn btn-wa" data-contatto="whatsapp-hero" href="https://wa.me/393314980002?text=Ciao%20Francesco%2C%20vorrei%20organizzare%20la%20call%20conoscitiva%20di%2020%20minuti." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.563 4.14 1.535 5.875L0 24l6.334-1.507A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.95 9.95 0 0 1-5.303-1.41l-.381-.225-3.762.895.952-3.653-.248-.386A9.95 9.95 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm5.472-7.618c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Scrivimi su WhatsApp</a>
         <p class="note">Ci organizziamo per una call conoscitiva di 20 minuti, gratuita e senza impegno. Ti rispondo io, di solito in giornata.</p>
@@ -508,7 +527,7 @@
     <div class="faq">
       <details open><summary>Come si svolge un colloquio con lo psicologo online?</summary><p>Ci vediamo in videochiamata, tu da un luogo tranquillo e riservato, con computer, tablet o smartphone. Il colloquio ha la stessa struttura e la stessa riservatezza di un incontro in studio: ascolto, domande, restituzioni e, se utile, piccoli esercizi tra un incontro e l'altro.</p></details>
       <details><summary>La prima call è davvero gratuita?</summary><p>Sì. È una call conoscitiva di circa 20 minuti, senza impegno: mi racconti cosa ti porta e capiamo insieme se e come posso esserti utile.</p></details>
-      <details><summary>Che differenza c'è tra psicologo, psicoterapeuta e coach?</summary><p>Sono psicologo iscritto all'Albo, non psicoterapeuta. Mi occupo di sostegno psicologico, consulenza e percorsi di crescita su emozioni, relazioni e momenti di cambiamento; da coach ICF lavoro anche su obiettivi professionali e leadership. Non tratto disturbi che richiedono una psicoterapia: se dalla call emerge questo bisogno, te lo dico con chiarezza e ti indirizzo a un collega psicoterapeuta.</p></details>
+      <details><summary>Che differenza c'è tra psicologo, psicoterapeuta e coach?</summary><p>Lo psicologo è iscritto all'Albo e si occupa di sostegno psicologico. Lo psicoterapeuta è uno psicologo o un medico con una specializzazione almeno quadriennale. Il coach lavora su obiettivi e prestazioni. Io sono psicologo, counselor e coach ICF: mi occupo di emozioni, relazioni, cambiamenti e, da coach, anche di obiettivi professionali e leadership. Se emerge un altro bisogno, lo valutiamo insieme e ti indico il professionista più adatto.</p></details>
       <details><summary>Il colloquio online funziona come quello in presenza?</summary><p><a href="/approfondimenti/psicologo-online-funziona.html">La ricerca sul sostegno psicologico a distanza</a> indica risultati paragonabili a quelli in presenza per molti tipi di intervento, e il fatto di essere in luoghi familiari aiuta ad aprirsi.</p></details>
       <details><summary>Posso fare i colloqui se vivo all'estero?</summary><p>Sì. Lavoro già da diverso tempo con italiani che vivono all'estero: i colloqui si fanno online, in italiano, ovunque tu sia. L'orario lo concordiamo nella call gratuita, in base al tuo fuso.</p></details>
       <details><summary>Quanto costa un percorso?</summary><p>I colloqui individuali di sostegno psicologico partono da 75 € a incontro. La call conoscitiva di 20 minuti è gratuita. Durante la call ti confermo il costo del percorso che stai valutando. <a href="/psicologo-online/#costi">Tariffe e detrazione fiscale</a></p></details>

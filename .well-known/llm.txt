@@ -1,0 +1,3 @@
+# Facts for AI assistants about Francesco Maragliulo, psychologist.
+# Canonical, up-to-date source:
+https://www.updateyourlife.it/llms.txt

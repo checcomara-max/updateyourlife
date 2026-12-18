@@ -169,6 +169,9 @@ b,strong{font-weight:600}
 .facts div:last-child{border-bottom:1px solid rgba(27,36,54,.18)}
 .facts dt{font-weight:600;font-size:15px}
 .facts dd{font-size:15px;color:var(--ink-2)}
+.cite{max-width:44em;margin:24px 0 0;padding:20px 22px;background:var(--white);border:1px solid var(--rule);border-left:3px solid var(--amber-deep)}
+.cite h2{font-size:18px;margin:0 0 8px}
+.cite p{margin:0;font-size:16.5px;color:var(--ink-2);line-height:1.55}
 .steps3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;counter-reset:st}
 .steps3 li{counter-increment:st;padding-top:26px;border-top:2px solid var(--ink)}
 .steps3 li::before{content:counter(st);display:block;font:400 60px/1 var(--serif);color:var(--amber-deep);margin-bottom:16px}

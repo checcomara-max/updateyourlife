@@ -24,7 +24,7 @@ const serviceFiles = new Set(SERVICE_DIRS.map((d) => `${d}/index.html`));
 const FORBIDDEN = [
   [/\bguarigion|\bguarire\b|\bti guarisc/i, 'nessuna promessa di guarigione'],
   [/risultati garantit|garantiamo|garantisco/i, 'nessuna promessa di risultato'],
-  [/\bpsicoterap/i, 'non offrire psicoterapia (ok solo nelle FAQ "non sono psicoterapeuta")'],
+  [/\bpsicoterap/i, 'non offrire psicoterapia come servizio (il testo pubblico dice cosa fa, non "non sono psicoterapeuta")'],
   [/\bterapia\b/i, 'evita "terapia" come servizio'],
   [/Prenota la call|Call gratuita su WhatsApp/i, 'etichetta CTA superata: usa "Scrivimi su WhatsApp"'],
   [/ti ascolto in italiano/i, 'frase sulla lingua: solo nelle pagine italiani all\'estero'],

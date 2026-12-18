@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { ROOT, listHtml, read, rel, canonicalFor, meta } from './lib.mjs';
 
 function lastmod(file) {
-  const declared = read(file).match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"/)?.[1];
+  const declared = read(file).match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/)?.[1];
   if (declared) return declared;
   try {
     const d = execFileSync('git', ['log', '-1', '--format=%cs', '--', rel(file)], { cwd: ROOT, encoding: 'utf8' }).trim();

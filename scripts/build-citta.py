@@ -16,7 +16,8 @@ PERSON = {"@type": "Person", "@id": ORIGIN + "/#person", "name": "Francesco Mara
                             "recognizedBy": {"@type": "Organization", "name": "Ordine degli Psicologi della Lombardia", "url": "https://www.opl.it"}},
           "sameAs": ["https://www.linkedin.com/in/francescomaragliulo/", "https://www.instagram.com/updateyourlife_",
                      "https://www.biogestalt.it/francesco-maragliulo/", "https://www.miodottore.it/profilo/francesco-maragliulo",
-                     "https://www.guidapsicologi.it/procard/francesco-maragliulo"]}
+                     "https://www.guidapsicologi.it/procard/francesco-maragliulo",
+                     "https://maps.google.com/?cid=3929630532779856673", "https://share.google/inwnx7XD005vM3ziI"]}
 WA = 'https://wa.me/393314980002?text=Ciao%20Francesco%2C%20vorrei%20organizzare%20la%20call%20conoscitiva%20di%2020%20minuti.'
 NOTE = 'Ci organizziamo per una call conoscitiva di 20 minuti, gratuita e senza impegno.'
 OPENING = 'Vivo all\'estero da anni, ma certe cose riesco a dirle solo in italiano.'
@@ -473,7 +474,7 @@ def build(c, tpl, today):
 <section class="section" id="ti-riconosci">
   <div class="wrap">
     <div class="prose">
-      <h2>Quando la distanza si fa sentire</h2>
+      <h2>Quando la distanza si fa sentire?</h2>
       <p>Ognuno la vive a modo suo. Alcune situazioni che capitano spesso:</p>
     </div>
     <ul class="checks">
@@ -499,7 +500,7 @@ def build(c, tpl, today):
 {local_section}<section class="section tint" id="cosa-facciamo">
   <div class="wrap">
     <div class="prose">
-      <h2>Cosa facciamo insieme</h2>
+      <h2>Cosa facciamo insieme in un colloquio?</h2>
       <p class="lead">Parto da come stai vivendo la tua situazione, non da un modello fisso. Il lavoro si adatta alla tua vita e ai tuoi ritmi.</p>
     </div>
     <div class="cards three">

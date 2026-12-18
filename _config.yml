@@ -1,4 +1,6 @@
 # GitHub Pages serves the public site. The API functions are deployed by Vercel.
+include:
+  - .well-known
 exclude:
   - api
   - CLAUDE.md
