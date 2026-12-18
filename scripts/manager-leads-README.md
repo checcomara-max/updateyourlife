@@ -1,6 +1,6 @@
 # Attivazione del modulo Psicologo per manager
 
-È previsto un Google Apps Script SEPARATO dagli altri moduli del sito. Non riutilizzare né modificare lo script per i PDF Prima di dimenticare e Il tuo posto.
+È previsto un Google Apps Script SEPARATO dagli altri moduli del sito. Non riutilizzare né modificare lo script per il PDF Prima di dimenticare.
 
 1. Accedi a https://script.google.com/ con francescomaragliulo@gmail.com.
 2. Crea un nuovo progetto chiamato Update Your Life - richieste manager.
