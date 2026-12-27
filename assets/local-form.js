@@ -39,6 +39,7 @@
   f.addEventListener('change', clear);
   f.addEventListener('submit', function(e) {
     e.preventDefault(); clear(e);
+    if (btn.disabled) return;
     var nome = val('nome'), cognome = val('cognome'), email = val('email');
     var tel = phone(val('cellulare'));
     if (!nome || nome.length > 90) return fail('Inserisci un nome valido.', fields.namedItem('nome'));
@@ -87,9 +88,9 @@
     .catch(function(error) {
       var lost = error && (error.uncertain || error.name === 'TypeError' || error.name === 'SyntaxError');
       fail(lost
-        ? 'Richiesta inviata, ti ricontatto su WhatsApp; se non hai notizie entro 24 ore scrivimi'
+        ? 'Non ho ricevuto conferma dell’invio. Per evitare una doppia richiesta, puoi scrivermi su WhatsApp.'
         : "Non posso confermare che la richiesta sia stata ricevuta. Puoi scrivermi direttamente su WhatsApp usando il pulsante qui sotto.");
-      btn.disabled = false; label.textContent = 'Chiedi di essere ricontattato';
+      btn.disabled = false; label.textContent = 'Invia la richiesta';
     });
   });
 })();
