@@ -25,7 +25,7 @@ Lo script ora aspetta il lock al massimo 1,5 secondi e restituisce il JSON solo 
 1. Incollare di nuovo `scripts/apps-script-contatti.gs` in Code.gs.
 2. Deploy > Manage deployments > modificare il deployment esistente > New version > Deploy. Stesso URL `/exec`. Non creare un deployment nuovo.
 
-Finché questa versione non è online, il sito non dice più che la richiesta è fallita se la risposta è 5xx o cade la rete: mostra «Richiesta inviata, ti ricontatto su WhatsApp; se non hai notizie entro 24 ore scrivimi». La pagina `/grazie/` e la conversione partono solo con `{ "success": true }`.
+Se la risposta è 5xx o cade la rete, il sito segnala che manca la conferma e propone WhatsApp per evitare un doppio invio. La pagina `/grazie/` e la conversione partono solo con `{ "success": true }`.
 
 ## Misurazione
 
