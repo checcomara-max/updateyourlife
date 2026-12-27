@@ -399,9 +399,9 @@
     });
   }
 
-  // Barre mobili che portano al modulo: compare dopo l'apertura della pagina, sparisce sulla fascia contatti
+  // Con i contatti già visibili in apertura o a fondo pagina non sovrapporre il pulsante flottante.
   var sticky = document.getElementById('sticky'), hero = document.querySelector('[data-hero]'), contact = document.querySelector('[data-contact]');
-  if (sticky && (isLocalLanding || !sticky.classList.contains('whatsapp-float')) && hero && 'IntersectionObserver' in window) {
+  if (sticky && (sticky.classList.contains('auto-hide') || !sticky.classList.contains('whatsapp-float')) && hero && 'IntersectionObserver' in window) {
     var heroOut = false, contactIn = false;
     var upd = function () { sticky.classList.toggle('on', heroOut && !contactIn); };
     new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting; upd(); }).observe(hero);
