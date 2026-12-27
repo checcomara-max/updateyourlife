@@ -38,7 +38,7 @@ PAGES = [
     ('ansia-domenica-sera', "L'ansia della domenica sera"),
     ('crisi-coppia-gottman', "Crisi di coppia: i 4 segnali di Gottman"),
     ('come-scegliere-psicologo', "Come scegliere uno psicologo"),
-    ('piattaforma-o-psicologo', "Unobravo o Serenis? Come scegliere lo psicologo online"),
+    ('piattaforma-o-psicologo', "Unobravo o Serenis? Quando scegliere tu lo psicologo"),
     ('lavorare-con-mio-padre-in-azienda', "Lavorare con mio padre in azienda"),
     ('rimuginio-overthinking', "Overthinking: quando la mente non si spegne"),
     ('primo-colloquio-psicologo', "Primo colloquio: cosa dire, cosa aspettarsi"),
