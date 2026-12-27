@@ -73,6 +73,7 @@
     f.addEventListener('change', clearInvalid);
     f.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (btn && btn.disabled) return;
       if (err) err.hidden = true;
       var nome = val('nome');
       var cognome = val('cognome');
@@ -133,7 +134,7 @@
       }).catch(function (error) {
         var lost = error && (error.uncertain || error.name === 'TypeError' || error.name === 'SyntaxError');
         fail(lost
-          ? 'Richiesta inviata, ti ricontatto su WhatsApp; se non hai notizie entro 24 ore scrivimi'
+          ? 'Non ho ricevuto conferma dell’invio. Per evitare una doppia richiesta, puoi scrivermi su WhatsApp.'
           : 'Non riesco a confermare l’invio. Puoi scrivermi su WhatsApp o riprovare tra poco.', btn);
         if (btn) btn.disabled = false;
         if (label) label.textContent = 'Invia la richiesta';

@@ -492,6 +492,44 @@ b,strong{font-weight:600}
 .whatsapp-float .btn:focus-visible { outline: 3px solid #172337; outline-offset: 3px; }
 .whatsapp-float svg { width: 28px; height: 28px; }
 body:has(.whatsapp-float) .foot { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+
+/* Scelte prima della testata, raggiungibili con Tab e senza coprire il contenuto. */
+body .cookie[role="region"] {
+  position: static;
+  transform: none;
+  max-height: none;
+  margin: 10px auto;
+  box-shadow: none;
+}
+.cookie[role="region"] .cookie-actions button { color: var(--ink); }
+.whatsapp-float.auto-hide:not(.on), .top.open ~ .whatsapp-float.auto-hide { display: none; }
+
+/* Pagine di ingresso per Milano e per lo studio. */
+.milano .brand { min-height: 44px; justify-content: center; }
+.milano .menu a, .milano .location-card a, .milano .foot nav a {
+  min-height: 44px;
+  align-content: center;
+}
+.milano .location-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.milano .location-card .location-map { margin-top: 4px; }
+.milano .page-hero .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.milano .page-hero .actions .note { flex-basis: 100%; margin: 0; }
+.milano .page-hero .actions a[href^="#"] { background: var(--ink); color: var(--white); }
+.milano .page-hero .actions a[href^="#"]:hover { background: var(--graphite); }
+.milano .contact input:focus, .milano .contact button:focus-visible { outline: 3px solid #285b83; outline-offset: 3px; }
+.milano .contact input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--ink); }
+.milano .contact input:not([type="checkbox"],[type="radio"]) { font-size: 1rem; }
+@media (max-width: 700px) {
+  .milano .location-grid { grid-template-columns: 1fr; }
+  .milano .page-hero > .wrap { row-gap: 18px; }
+  .milano .page-hero .crumbs { padding-top: 16px; font-size: 14px; }
+  .milano .page-hero h1 { margin-top: 0; }
+  .milano .page-hero .lead { margin-top: 14px; font-size: 17px; line-height: 1.5; }
+  .milano .page-hero .author, .milano .page-hero .actions { margin-top: 16px; }
+  .milano .page-hero .actions .btn { width: 100%; padding-inline: 12px; }
+  .milano .section.contact { padding-block: 40px; }
+}
+
 /* Hero con foto (pagine tema): kicker con puntino, foto dello studio a destra */
 .hero-kicker{display:inline-flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.09em;font-size:12px;font-weight:600;color:var(--amber-deep);margin-top:12px}
 .hero-kicker:before{content:"";flex:none;height:7px;width:7px;background:var(--amber);border-radius:50%}

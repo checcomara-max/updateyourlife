@@ -9,7 +9,7 @@
   var ADS_SEND_TO = 'AW-795587147/FUH8CPriwMQdEMvkrvsC';
   var LEAD_KEY = 'uyl_contact_conversion';
   var TX_KEY = 'uyl_contact_tx';
-  var isLocalLanding = document.body.hasAttribute('data-local-contact');
+  var isLocalLanding = document.body.classList.contains('milano') || document.body.hasAttribute('data-local-contact');
   var isManagerLanding = document.body.classList.contains('manager-landing');
   var isExpatLanding = /^\/psicologo-online-italiani-estero(?:\/|$)/.test(location.pathname);
   var isThanksPage = /^\/grazie\/?$/.test(location.pathname);
@@ -81,11 +81,23 @@
     var query = new URLSearchParams(location.search);
     var campaign = query.get('utm_campaign') || '';
     var content = query.get('utm_content') || '';
-    if (query.get('utm_source') === 'google' && query.get('utm_medium') === 'cpc') {
+    var google = query.get('utm_source') === 'google';
+    // Con il tagging automatico basta riconoscere il canale, senza inoltrare l'identificativo a GA4.
+    var autoTagged = marketingAllowed && ['gclid', 'gbraid', 'wbraid'].some(function (key) {
+      return !!query.get(key);
+    });
+    if (google && query.get('utm_medium') === 'cpc') {
       config.campaign_source = 'google';
       config.campaign_medium = 'cpc';
       if (/^[a-z0-9_-]{1,48}$/.test(campaign)) config.campaign_name = campaign;
       if (/^[a-z0-9_-]{1,48}$/.test(content)) config.campaign_content = content;
+    } else if (autoTagged) {
+      config.campaign_source = 'google';
+      config.campaign_medium = 'cpc';
+    } else if (google && query.get('utm_medium') === 'organic' && campaign === 'scheda') {
+      config.campaign_source = 'google';
+      config.campaign_medium = 'organic';
+      config.campaign_name = 'scheda';
     }
     return config;
   }
@@ -387,9 +399,9 @@
     });
   }
 
-  // Barre mobili che portano al modulo: compare dopo l'apertura della pagina, sparisce sulla fascia contatti
+  // Con i contatti già visibili in apertura o a fondo pagina non sovrapporre il pulsante flottante.
   var sticky = document.getElementById('sticky'), hero = document.querySelector('[data-hero]'), contact = document.querySelector('[data-contact]');
-  if (sticky && !sticky.classList.contains('whatsapp-float') && hero && 'IntersectionObserver' in window) {
+  if (sticky && (sticky.classList.contains('auto-hide') || !sticky.classList.contains('whatsapp-float')) && hero && 'IntersectionObserver' in window) {
     var heroOut = false, contactIn = false;
     var upd = function () { sticky.classList.toggle('on', heroOut && !contactIn); };
     new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting; upd(); }).observe(hero);
