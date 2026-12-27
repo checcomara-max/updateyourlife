@@ -28,7 +28,7 @@ PAGES = [
     ('coaching-scelte-manager', 'Coaching per manager tra sovraccarico, feedback e carriera'),
     ('coaching-online-crescita-personale', 'Coaching online per la crescita personale'),
     ('psicologo-online-italiani-estero', "Psicologo italiano online per chi vive all'estero"),
-    ('psicologo-online-milano', 'Psicologo online a Milano'),
+    ('psicologo-online-milano', 'Psicologo a Milano: colloqui in studio e online'),
     ('approfondimenti', 'Approfondimenti di psicologia'),
     ('sindrome-impostore', "La sindrome dell'impostore"),
     ('dipendenza-affettiva', 'Dipendenza affettiva: quando amare diventa bisogno'),
@@ -38,13 +38,13 @@ PAGES = [
     ('ansia-domenica-sera', "L'ansia della domenica sera"),
     ('crisi-coppia-gottman', "Crisi di coppia: i 4 segnali di Gottman"),
     ('come-scegliere-psicologo', "Come scegliere uno psicologo"),
-    ('piattaforma-o-psicologo', "Unobravo, Serenis o uno psicologo?"),
+    ('piattaforma-o-psicologo', "Unobravo o Serenis? Come scegliere lo psicologo online"),
     ('lavorare-con-mio-padre-in-azienda', "Lavorare con mio padre in azienda"),
     ('rimuginio-overthinking', "Overthinking: quando la mente non si spegne"),
     ('primo-colloquio-psicologo', "Primo colloquio: cosa dire, cosa aspettarsi"),
     ('burnout-sintomi-oms', "Burnout: cosa dice davvero l'OMS"),
     ('psicologo-online-funziona', "Lo psicologo online funziona?"),
-    ('psicologo-porta-vittoria-milano', 'Psicologo a Milano Dateo e Porta Vittoria, Via Marcona 24'),
+    ('psicologo-porta-vittoria-milano', 'Psicologo a Milano, zona Dateo e Risorgimento'),
     ('faq', 'Domande frequenti sui colloqui con lo psicologo'),
     ('marsha-linehan-accettazione-radicale', "Marsha Linehan e l'accettazione radicale"),
     ('prima-di-dimenticare', "Prima di dimenticare: 5 pagine del taccuino, in PDF"),
@@ -91,7 +91,7 @@ def render(slug, title):
     for i, l in enumerate(lines):
         d.text((x, y + i * lh), l, font=ft, fill=INK)
     fs = font(SANS, 26, 500)
-    signature = 'Francesco Maragliulo, psicologo' if slug == 'home' else 'Francesco Maragliulo, psicologo online'
+    signature = 'Francesco Maragliulo, psicologo' if slug in ('home', 'psicologo-online-milano', 'psicologo-porta-vittoria-milano') else 'Francesco Maragliulo, psicologo online'
     d.text((x, H - 112), signature, font=fs, fill=INK)
     d.text((x, H - 76), 'updateyourlife.it', font=font(SANS, 22, 400), fill=GRAPHITE)
     os.makedirs(OUT, exist_ok=True)
